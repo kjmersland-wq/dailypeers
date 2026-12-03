@@ -10,3 +10,8 @@
 - [x] Enable built-in Stripe, recreate Basis/Plus monthly+yearly in EUR/USD with 14-day trial
 - [x] Real accounts (sign-in) + checkout from Pricing + subscription shown in dashboard
 - [ ] Update Terms/Privacy/Refund pages that name Paddle (waiting on user go-ahead: legal wording)
+
+## Replacement payment provider
+- [x] Mollie connection not completed; user reports it requires a business account.
+- [x] Check Creem eligibility: individuals supported; services require strict due diligence under current account-review rules.
+- [ ] Connect Creem and replace checkout only after user confirms provider approval for DailyPeers (waiting on user/provider).

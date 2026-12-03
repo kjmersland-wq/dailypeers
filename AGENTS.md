@@ -36,3 +36,5 @@ use the editor.
 - Keep public content in individual TanStack routes and share the DailyPeers shell and content blocks through src/components/dailypeers; this gives each page independent metadata and a consistent accessible experience.
 - Keep subscription rules in src/lib/dailypeers.ts with concrete tests; this prevents pricing drift across previews and pricing pages.
 - Login, signup and dashboard are explicitly frontend previews, not real accounts or telephony; do not imply a subscription or automatic call has been activated.
+- Contact form inserts into public.contact_submissions from the browser via an anon insert-only RLS policy (no read access); validation is zod client-side plus table CHECK constraints.
+- Legal pages (privacy, terms, refund-policy, legal, contact) share LegalPage in src/components/dailypeers/legal.tsx and are linked from the footer legal nav; required for Paddle approval.

@@ -126,6 +126,13 @@ function Footer({ contrast, onContrast }: { contrast: boolean; onContrast: () =>
             </div>
           </div>
         </div>
+        <nav className="legal-links" aria-label="Legal">
+          <Link to="/contact">Contact</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms of Service</Link>
+          <Link to="/refund-policy">Refund Policy</Link>
+          <Link to="/legal">Legal / Impressum</Link>
+        </nav>
         <div className="footer-bottom">
           <span>© 2026 DailyPeers. A little connection, every day.</span>
           <Button variant="ghost" size="sm" aria-pressed={contrast} onClick={onContrast}>

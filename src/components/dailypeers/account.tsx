@@ -1,4 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable";
+import { getStripeEnvironment } from "@/lib/stripe";
+import { describePriceId, subscriptionIsActive } from "@/lib/dailypeers";
+import { createPortalSession } from "@/lib/payments.functions";
+import { useServerFn } from "@tanstack/react-start";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -13,9 +20,34 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Site } from "./site";
-export function Account({ signup = false }: { signup?: boolean }) {
+const safeRedirect = (r?: string) => (r && r.startsWith("/") && !r.startsWith("//") ? r : "/dashboard");
+export function Account({ signup = false, redirect }: { signup?: boolean; redirect?: string | undefined }) {
   const navigate = useNavigate();
   const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const target = safeRedirect(redirect);
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => {
+      if (!data.user) return;
+      const stored = sessionStorage.getItem("dp-after-login");
+      sessionStorage.removeItem("dp-after-login");
+      navigate({ href: safeRedirect(stored ?? target), replace: true });
+    });
+  }, [navigate, target]);
+  const google = async () => {
+    setError("");
+    sessionStorage.setItem("dp-after-login", target);
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/login" });
+    if (result.error) setError("Google sign-in didn't work. Please try again or use your email.");
+    else if (!result.redirected) navigate({ href: target, replace: true });
+  };
+  const forgot = async (email: string) => {
+    setError("");
+    if (!email) return setError("Type your email address above first.");
+    await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/login" });
+    setMessage("If that email has an account, a reset link is on its way.");
+  };
   return (
     <Site>
       <div className="auth-layout">
@@ -26,44 +58,52 @@ export function Account({ signup = false }: { signup?: boolean }) {
         <h1>{signup ? "A good day starts here." : "Welcome back."}</h1>
         <p className="text-muted-foreground">
           {signup
-            ? "Make room for a little more friendship."
+            ? "Create your account, then choose a plan with 14 days free."
             : "A little connection is waiting for you."}
         </p>
-        <div className="preview-notice">
-          Website preview — accounts, payments and phone calls are not active yet. You can explore a
-          sample family dashboard.
-        </div>
+        <Button type="button" variant="outline" size="lg" className="w-full mt-6" onClick={google}>
+          Continue with Google
+        </Button>
+        <p className="mt-4 text-center text-sm text-muted-foreground">or use your email</p>
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            navigate({ to: "/dashboard" });
+            const f = new FormData(e.currentTarget);
+            const email = String(f.get("email") ?? "").trim();
+            const password = String(f.get("password") ?? "");
+            setError("");
+            setMessage("");
+            setBusy(true);
+            if (signup) {
+              const { data, error: err } = await supabase.auth.signUp({
+                email,
+                password,
+                options: {
+                  emailRedirectTo: window.location.origin + "/login",
+                  data: { full_name: String(f.get("name") ?? "").trim() },
+                },
+              });
+              setBusy(false);
+              if (err) return setError(err.message);
+              if (data.session) return navigate({ href: target, replace: true });
+              setMessage("Almost there — please check your inbox and click the link to confirm your email. Then log in here.");
+            } else {
+              const { error: err } = await supabase.auth.signInWithPassword({ email, password });
+              setBusy(false);
+              if (err) return setError("That email and password don't match. Please try again.");
+              navigate({ href: target, replace: true });
+            }
           }}
         >
           {signup && (
-            <>
-              <div className="form-field">
-                <label htmlFor="name">Your full name</label>
-                <input id="name" name="name" autoComplete="name" required placeholder="Full name" />
-              </div>
-              <div className="form-field">
-                <label htmlFor="for">Who is DailyPeers for?</label>
-                <select id="for">
-                  <option>My parent or someone I care for</option>
-                  <option>Myself</option>
-                </select>
-              </div>
-            </>
+            <div className="form-field">
+              <label htmlFor="name">Your full name</label>
+              <input id="name" name="name" autoComplete="name" required maxLength={100} placeholder="Full name" />
+            </div>
           )}
           <div className="form-field">
             <label htmlFor="email">Email address</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              placeholder="you@example.com"
-            />
+            <input id="email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" />
           </div>
           <div className="form-field">
             <div className="flex items-center justify-between">
@@ -73,11 +113,10 @@ export function Account({ signup = false }: { signup?: boolean }) {
                   type="button"
                   variant="link"
                   size="sm"
-                  onClick={() =>
-                    setMessage(
-                      "Password reset will be available when real accounts are enabled. No email has been sent.",
-                    )
-                  }
+                  onClick={(e) => {
+                    const input = e.currentTarget.form?.elements.namedItem("email") as HTMLInputElement | null;
+                    void forgot(input?.value.trim() ?? "");
+                  }}
                 >
                   Forgot password?
                 </Button>
@@ -93,32 +132,20 @@ export function Account({ signup = false }: { signup?: boolean }) {
               placeholder="At least 8 characters"
             />
           </div>
-          {signup && (
-            <div className="form-field">
-              <label htmlFor="plan">Preferred subscription</label>
-              <select id="plan">
-                <option>Basis — €19 / $19 per month</option>
-                <option>Plus — €29 / $29 per month</option>
-              </select>
-            </div>
-          )}
-          {message && (
-            <p className="form-message" role="status">
-              {message}
-            </p>
-          )}
-          <Button type="submit" size="lg" className="w-full">
-            Explore the dashboard preview <ArrowRight />
+          {error && <p className="field-error" role="alert">{error}</p>}
+          {message && <p className="form-message" role="status">{message}</p>}
+          <Button type="submit" size="lg" className="w-full" disabled={busy}>
+            {signup ? "Create my account" : "Log in"} <ArrowRight />
           </Button>
         </form>
         <p className="auth-links">
           {signup ? (
             <>
-              Already have an account? <Link to="/login">Log in</Link>
+              Already have an account? <Link to="/login" search={{ redirect }}>Log in</Link>
             </>
           ) : (
             <>
-              New to DailyPeers? <Link to="/signup">Get started</Link>
+              New to DailyPeers? <Link to="/signup" search={{ redirect }}>Get started</Link>
             </>
           )}
         </p>
@@ -147,12 +174,15 @@ export function Dashboard() {
             <h1>A little closer, every day.</h1>
             <p className="text-muted-foreground mt-3">A look at Margaret’s daily circle.</p>
           </div>
-          <Button variant="outline" onClick={() => setFamily(!family)}>
-            <UserPlus /> Add family member
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => setFamily(!family)}>
+              <UserPlus /> Add family member
+            </Button>
+            <SignOutButton />
+          </div>
         </div>
         <div className="preview-notice">
-          Sample dashboard · All people and activities are examples. Changes last only while this
+          Your subscription below is real. The peers, call time and activities are still examples · All people and activities are examples. Changes last only while this
           page is open. No calls or invitations are sent.
         </div>
         {family && (
@@ -295,19 +325,89 @@ export function Dashboard() {
                 </div>
               )}
             </section>
-            <section className="dashboard-panel">
-              <h2>Your subscription</h2>
-              <p>Plus · €29 / month</p>
-              <p className="text-muted-foreground text-sm mt-2">Sample plan · No payment taken</p>
-              <Button variant="link" asChild>
-                <Link to="/pricing">
-                  Compare subscriptions <ArrowRight />
-                </Link>
-              </Button>
-            </section>
+            <SubscriptionPanel />
           </div>
         </div>
       </div>
     </Site>
+  );
+}
+
+function SignOutButton() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  return (
+    <Button
+      variant="ghost"
+      onClick={async () => {
+        await queryClient.cancelQueries();
+        queryClient.clear();
+        await supabase.auth.signOut();
+        navigate({ to: "/login", replace: true });
+      }}
+    >
+      Log out
+    </Button>
+  );
+}
+function SubscriptionPanel() {
+  const env = getStripeEnvironment();
+  const portal = useServerFn(createPortalSession);
+  const [error, setError] = useState("");
+  const { data: sub, isLoading } = useQuery({
+    queryKey: ["subscription", env],
+    queryFn: async () => {
+      const { data: u } = await supabase.auth.getUser();
+      if (!u.user) return null;
+      const { data } = await supabase
+        .from("subscriptions")
+        .select("*")
+        .eq("user_id", u.user.id)
+        .eq("environment", env)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      return data;
+    },
+    refetchInterval: (q) => (q.state.data ? false : 4000),
+  });
+  const active = subscriptionIsActive(sub);
+  const end = sub?.current_period_end ? new Date(sub.current_period_end).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+  const manage = async () => {
+    setError("");
+    const r = await portal({ data: { returnUrl: window.location.href, environment: env } });
+    if ("error" in r) return setError(r.error);
+    window.open(r.url, "_blank");
+  };
+  return (
+    <section className="dashboard-panel">
+      <h2>Your subscription</h2>
+      {isLoading ? (
+        <p className="text-muted-foreground text-sm">Loading…</p>
+      ) : active && sub ? (
+        <>
+          <p>{describePriceId(sub.price_id)?.label ?? sub.price_id}</p>
+          <p className="text-muted-foreground text-sm mt-2">
+            {sub.status === "trialing" && `Free trial until ${end}.`}
+            {sub.status === "active" && !sub.cancel_at_period_end && `Renews on ${end}.`}
+            {(sub.cancel_at_period_end || sub.status === "canceled") && `Cancelled — your calls continue until ${end}.`}
+            {sub.status === "past_due" && "We couldn't take the latest payment. Please update your card."}
+          </p>
+          <Button variant="outline" className="mt-4" onClick={manage}>
+            Change plan, card or cancel <ArrowRight />
+          </Button>
+        </>
+      ) : (
+        <>
+          <p className="text-muted-foreground text-sm">You don’t have a plan yet. Try either one free for 14 days.</p>
+          <Button variant="link" asChild>
+            <Link to="/pricing">
+              Choose a plan <ArrowRight />
+            </Link>
+          </Button>
+        </>
+      )}
+      {error && <p className="field-error" role="alert">{error}</p>}
+    </section>
   );
 }

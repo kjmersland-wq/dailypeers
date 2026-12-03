@@ -21,7 +21,7 @@ import {
   Contrast,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { plans, annualPrice } from "@/lib/dailypeers";
+import { plans, annualPrice, priceIdFor, type Currency } from "@/lib/dailypeers";
 import phoneAsset from "@/assets/phone.asset.json";
 import walkAsset from "@/assets/walk.asset.json";
 export const images = { phone: phoneAsset.url, walk: walkAsset.url };
@@ -121,7 +121,7 @@ function Footer({ contrast, onContrast }: { contrast: boolean; onContrast: () =>
             <h3>Your DailyPeers</h3>
             <div className="footer-links">
               <Link to="/login">Log in</Link>
-              <Link to="/dashboard">Family dashboard preview</Link>
+              <Link to="/dashboard">Your dashboard</Link>
               <span>English · International</span>
             </div>
           </div>
@@ -384,7 +384,7 @@ export function Pricing({ preview = false }: { preview?: boolean }) {
             </p>
             <Checks items={plan.features} />
             <Button variant={i === 1 ? "default" : "outline"} className="w-full" asChild>
-              <Link to="/signup">
+              <Link to="/checkout" search={{ price: priceIdFor(plan.name, annual, currency as Currency) }}>
                 Start your free trial <ArrowRight />
               </Link>
             </Button>

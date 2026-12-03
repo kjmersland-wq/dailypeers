@@ -37,3 +37,29 @@ export const pageMeta = (title: string, description: string) => ({
     { name: "twitter:card", content: "summary_large_image" },
   ],
 });
+export type Currency = "EUR" | "USD";
+export const priceIdFor = (plan: string, annual: boolean, currency: Currency) =>
+  `${plan.toLowerCase()}_${annual ? "yearly" : "monthly"}_${currency.toLowerCase()}`;
+export const allPriceIds = plans.flatMap((p) =>
+  [false, true].flatMap((annual) =>
+    (["EUR", "USD"] as Currency[]).map((c) => priceIdFor(p.name, annual, c)),
+  ),
+);
+export const describePriceId = (priceId: string) => {
+  const [plan, period, currency] = priceId.split("_");
+  const found = plans.find((p) => p.name.toLowerCase() === plan);
+  if (!found || !period || !currency) return null;
+  const annual = period === "yearly";
+  const symbol = currency === "eur" ? "€" : "$";
+  const amount = annual ? annualPrice(found.monthly) : found.monthly;
+  return { plan: found.name, label: `${found.name} · ${symbol}${amount} / ${annual ? "year" : "month"}` };
+};
+type SubLike = { status: string; current_period_end: string | null };
+/** Active, trialing and past-due keep access; a cancelled plan keeps access until its paid period ends. */
+export const subscriptionIsActive = (s: SubLike | null | undefined, now = Date.now()) => {
+  if (!s) return false;
+  const end = s.current_period_end ? new Date(s.current_period_end).getTime() : null;
+  if (["active", "trialing", "past_due"].includes(s.status)) return end === null || end > now;
+  if (s.status === "canceled") return end !== null && end > now;
+  return false;
+};

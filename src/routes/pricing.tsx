@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Site, Intro, Pricing, FAQ, Heading, CTA } from "@/components/dailypeers/site";
+import { Site, Intro, Pricing, FAQ, Comparison, Heading, CTA } from "@/components/dailypeers/site";
 import { pageMeta } from "@/lib/dailypeers";
 export const Route = createFileRoute("/pricing")({
   head: () =>
@@ -20,6 +20,12 @@ function PricingPage() {
       <section className="section">
         <div className="container">
           <Pricing />
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <Heading eyebrow="Side by side" title="Compare the plans." />
+          <Comparison />
         </div>
       </section>
       <section className="section section-soft">

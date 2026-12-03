@@ -399,6 +399,46 @@ export function Pricing({ preview = false }: { preview?: boolean }) {
     </>
   );
 }
+const comparison: [string, boolean, boolean][] = [
+  ["1–3 fixed local peers", true, true],
+  ["Automatic daily phone calls", true, true],
+  ["Your preferred call time", true, true],
+  ["Peer profiles and pictures", true, true],
+  ["Family payment option", true, true],
+  ["Gentle wellbeing check-ins", false, true],
+  ["Shared activity suggestions", false, true],
+  ["Local events and outings", false, true],
+  ["Walking guides", false, true],
+  ["Add family members", false, true],
+];
+export function Comparison() {
+  return (
+    <div className="comparison">
+      <table>
+        <caption className="sr-only">Compare Basis and Plus</caption>
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Basis</th>
+            <th scope="col">Plus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.map(([f, b, p]) => (
+            <tr key={f}>
+              <th scope="row">{f}</th>
+              {[b, p].map((v, i) => (
+                <td key={i}>
+                  {v ? <Check aria-label="Included" /> : <span aria-label="Not included">—</span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 export function FAQ() {
   return (
     <div className="faq">

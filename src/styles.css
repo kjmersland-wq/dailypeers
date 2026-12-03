@@ -1088,3 +1088,11 @@
   --border: oklch(0.6 0.025 140);
   --primary: oklch(0.29 0.05 166);
 }
+
+.comparison { max-width: 48rem; margin: 0 auto; overflow-x: auto; }
+.comparison table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+.comparison th, .comparison td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); text-align: center; }
+.comparison th[scope="row"], .comparison thead th:first-child { text-align: left; font-weight: 500; }
+.comparison thead th { font-weight: 650; color: var(--foreground); }
+.comparison td svg { display: inline; color: var(--primary); width: 1.3rem; height: 1.3rem; }
+.comparison td span { color: var(--muted-foreground); }

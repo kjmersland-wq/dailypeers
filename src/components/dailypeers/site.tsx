@@ -182,8 +182,8 @@ export function Heading({
 export function CTA() {
   return (
     <section className="cta-band">
-      <h2>A brighter day starts with a hello.</h2>
-      <p>For you, or someone you love. Let’s make connection a daily habit.</p>
+      <h2>Your brighter day can start with a simple hello.</h2>
+      <p>Whether it’s for you or someone you love, we’d be delighted to help you take the first step.</p>
       <Button variant="secondary" size="lg" asChild>
         <Link to="/signup">
           Start your 14-day free trial <ArrowRight />
@@ -544,6 +544,30 @@ export function Home() {
               {b.text}
             </div>
           ))}
+        </div>
+      </section>
+      <section className="section section-soft">
+        <div className="container">
+          <Heading
+            eyebrow="Just between us"
+            title="Does any of this sound familiar?"
+            description="No right or wrong answers. Just a moment to think about what would make your days a little brighter."
+          />
+          <div className="quote-grid">
+            {[
+              "Do the days sometimes feel a little quieter than you’d like?",
+              "Would it be nice to share the small things — the weather, the news, a good memory?",
+              "What would it mean to know someone friendly will call, every day?",
+            ].map((q) => (
+              <div className="quote" key={q}>
+                <Smile size={22} />
+                <blockquote>{q}</blockquote>
+              </div>
+            ))}
+          </div>
+          <p className="pricing-fineprint">
+            If you nodded even once, you’re in good company. That’s exactly why we’re here.
+          </p>
         </div>
       </section>
       <section className="section">

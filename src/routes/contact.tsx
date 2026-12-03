@@ -12,6 +12,10 @@ function Page() {
       <Intro eyebrow="We’d love to hear from you" title="Contact us" description="Questions, ideas, or just want to say hello? Send us a message and we’ll get back to you personally." />
       <section className="section">
         <div className="container">
+          <p className="mb-8">
+            Prefer email? Write to customer support at{" "}
+            <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a>.
+          </p>
           <ContactForm />
         </div>
       </section>

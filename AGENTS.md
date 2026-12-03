@@ -40,4 +40,4 @@ use the editor.
 - Price IDs are `<plan>_<monthly|yearly>_<eur|usd>` built by priceIdFor in src/lib/dailypeers.ts; first-time subscribers get the trialDays free trial; one active subscription per account.
 - Cancel and plan changes go through the Stripe customer portal configured in payments.functions.ts: cancel at period end, plan switch immediate with proration.
 - Contact form inserts into public.contact_submissions from the browser via an anon insert-only RLS policy (no read access); validation is zod client-side plus table CHECK constraints.
-- Legal pages (privacy, terms, refund-policy, legal, contact) share LegalPage in src/components/dailypeers/legal.tsx and are linked from the footer legal nav; required for Paddle approval.
+- Legal pages (privacy, terms, refund, legal, contact) share LegalPage in src/components/dailypeers/legal.tsx and name Creem (Armitage Labs OÜ) as merchant of record; required for Creem approval.

@@ -130,7 +130,7 @@ function Footer({ contrast, onContrast }: { contrast: boolean; onContrast: () =>
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy Policy</Link>
           <Link to="/terms">Terms of Service</Link>
-          <Link to="/refund-policy">Refund Policy</Link>
+          <Link to="/refund">Refund Policy</Link>
           <Link to="/legal">Legal / Impressum</Link>
         </nav>
         <div className="footer-bottom">

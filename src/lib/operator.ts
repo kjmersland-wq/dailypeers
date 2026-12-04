@@ -2,7 +2,7 @@
 export const legalConfig = {
   LEGAL_DISPLAY_NAME: "Kjell Mersland",
   LEGAL_ENTITY_LINE: "Kjell Mersland",
-  LEGAL_FORM: "Sole trader / individual (operating as Kjell Mersland until formal registration of jednoosobowa działalność gospodarcza in Poland)",
+  LEGAL_FORM: "Sole trader (individual) – operating as Kjell Mersland until formal registration of jednoosobowa działalność gospodarcza (JDG) in Poland.",
   ORG_NUMBER: "",
   VAT_NUMBER: "",
   STREET_ADDRESS: "",

@@ -44,3 +44,7 @@ Previous payment link configuration has been removed; this review pass does not 
 - [x] Update shared operator identity, all localized policies and footer; omit unknown details.
 - [x] Clarify consumer SaaS matching and automated phone-call delivery without implying provider approval.
 - [x] Verify policy pages: 31 targeted tests pass; all 21 localized legal/contact/support pages, footer navigation and mobile reflow checked; deployment ready to request.
+
+## Final operator wording and product clarity
+- [x] Align exact sole-trader wording and describe software, phone delivery and optional local tools across all marketing pages.
+- [x] Verify 39 localized pages, footer navigation and mobile readability; 31 targeted tests pass; ready to request publishing.

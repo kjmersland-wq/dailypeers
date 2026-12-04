@@ -10,7 +10,7 @@ describe("owner-confirmed operator details", () => {
     expect(operatorAddressLines).toEqual(["Kjell Mersland", "Gabin", "Poland"]);
   });
   it("uses the confirmed individual status without claiming JDG registration", () => {
-    expect(legalConfig.LEGAL_FORM).toBe("Sole trader / individual (operating as Kjell Mersland until formal registration of jednoosobowa działalność gospodarcza in Poland)");
+    expect(legalConfig.LEGAL_FORM).toBe("Sole trader (individual) – operating as Kjell Mersland until formal registration of jednoosobowa działalność gospodarcza (JDG) in Poland.");
   });
   it("omits unknown street and postal code", () => {
     expect(operator.streetAddress).toBe("");

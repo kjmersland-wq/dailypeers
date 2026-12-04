@@ -56,6 +56,7 @@ export function Site({ children }: { children: ReactNode }) {
                 {n.label}
               </Link>
             ))}
+            <Link to="/login" className="nav-link lg:hidden" onClick={() => setOpen(false)}>Log in</Link>
           </nav>
           <div className="header-actions">
             <Button variant="ghost" asChild className="login-link">

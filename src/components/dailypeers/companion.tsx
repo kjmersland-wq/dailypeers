@@ -99,7 +99,15 @@ export function Companion() {
 
         <div role="tablist" aria-label="DailyPeers tools" className="grid grid-cols-2 sm:flex gap-2 border-b border-border pb-4 mb-8">
           {views.map((item) => (
-            <Button key={item.id} id={`tab-${item.id}`} role="tab" aria-selected={view === item.id} aria-controls="daily-content" variant={view === item.id ? "default" : "outline"} size="lg" onClick={() => { setView(item.id); setMessage(""); }}>
+            <Button key={item.id} id={`tab-${item.id}`} role="tab" tabIndex={view === item.id ? 0 : -1} aria-selected={view === item.id} aria-controls="daily-content" variant={view === item.id ? "default" : "outline"} size="lg" onClick={() => { setView(item.id); setMessage(""); }} onKeyDown={(event) => {
+              const index = views.findIndex((entry) => entry.id === item.id);
+              const nextIndex = event.key === "ArrowRight" ? (index + 1) % views.length : event.key === "ArrowLeft" ? (index + views.length - 1) % views.length : event.key === "Home" ? 0 : event.key === "End" ? views.length - 1 : null;
+              const next = nextIndex === null ? undefined : views[nextIndex];
+              if (!next) return;
+              event.preventDefault();
+              setView(next.id);
+              document.getElementById(`tab-${next.id}`)?.focus();
+            }}>
               <item.icon /> {item.label}
             </Button>
           ))}
@@ -219,7 +227,7 @@ export function Companion() {
             <Button variant="outline" size="icon" disabled={!ready} aria-label="Import a DailyPeers backup" title="Import backup" onClick={() => backupInput.current?.click()}><Upload /></Button>
             <Button variant="ghost" size="icon" disabled={!ready} aria-label="Delete all notes and routines from this device" title="Delete local notes" onClick={() => {
               if (!window.confirm("Delete all DailyPeers notes, moments and routines on this device? Export a backup first if you want to keep them.")) return;
-              localStorage.removeItem(storageKey);
+              try { localStorage.removeItem(storageKey); } catch { setMessage("This browser could not clear saved notes. Please use your browser's site-data settings."); return; }
               setStorageError(false);
               setState(emptyCompanion());
               setMessage("Your DailyPeers notes on this device have been deleted.");

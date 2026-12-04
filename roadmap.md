@@ -6,14 +6,14 @@
 - [x] Verify navigation, pricing rules and mobile layouts.
 
 ## Paddle website review preparation
-- [ ] Build a genuinely usable digital daily planner, journal and activity library for older adults, separate from future peer-calling services.
-- [ ] Reframe the main experience and planned subscriptions around actual digital tools, without disguising phone services or implying Paddle approval.
-- [ ] Make the public site, pricing, accounts and dashboard consistent with the pre-launch service.
-- [ ] Align legal pages, cancellation and refund information without claiming provider approval.
-- [ ] Verify public pages, plan selectors, account preview and mobile layouts.
+- [x] Build a genuinely usable digital daily planner, journal and activity library for older adults, separate from future peer-calling services.
+- [x] Reframe the main experience and planned subscriptions around actual digital tools, without disguising phone services or implying Paddle approval.
+- [x] Make the public site, pricing, accounts and dashboard consistent with free early access.
+- [x] Align legal pages, cancellation and refund information without claiming provider approval.
+- [x] Verify public pages, plan selectors, account preview and mobile layouts (17 tests; browser flow including persistence, backups and a signed-in test account).
 - [ ] Complete the operator's public postal address (waiting on user).
 - [ ] Obtain written Paddle eligibility approval, including its phone-services restriction and individual seller eligibility (waiting on Paddle).
-- [ ] Activate payments only after provider approval and operational service delivery (waiting on approval and the live calling service).
+- [ ] Activate payments only after provider approval and operational paid digital plans (waiting on approval and paid-plan activation).
 
 Existing Polar link configuration is not active on the public site during review preparation.
 

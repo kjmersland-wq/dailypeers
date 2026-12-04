@@ -43,3 +43,4 @@ use the editor.
 - App emails use the server-only managed send helper and React Email registry; keep /lovable/* self-authenticating and bypass app guards, with no email queues or email database tables, because delivery and suppression are managed by Lovable.
 
 - The index route renders the usable Companion; its browser-local plans, journal and routines use a validated backup format in src/lib/companion.ts. Keep browser storage access after hydration and disclose no account sync, because these tools must work honestly without implying Cloud persistence.
+- Proposed subscription features describe the digital toolkit, not telephone services; keep any peer-calling concept explicitly separate and unavailable unless a real approved offering is built, because product eligibility depends on the actual service sold.

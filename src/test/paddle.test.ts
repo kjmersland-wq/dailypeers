@@ -14,9 +14,8 @@ describe("first-payment refund", () => {
   it("does not promise automatic discretionary refunds after day 14", () => expect(mayRequestFirstPaymentRefund(paid, paid + 14 * 86400000 + 1)).toBe(false));
   it("ends access when a refund is issued", () => expect(refundEndsAccess(true)).toBe(true));
 });
-describe("official identity placeholders", () => {
-  it("keeps the legal entity unverified", () => expect(legalConfig.LEGAL_ENTITY_LINE).toBe("[LEGAL ENTITY NAME — registered company name if applicable, otherwise sole trader: Kjell Mersland]"));
-  it("keeps legal form unverified", () => expect(legalConfig.LEGAL_FORM).toBe("[sole trader / limited company / other — insert official form]"));
+describe("operator telephone handling", () => {
   it("does not create a telephone link for a missing phone number", () => expect(supportPhoneHref(legalConfig.SUPPORT_PHONE)).toBeUndefined());
+  it("rejects a placeholder telephone number", () => expect(supportPhoneHref("[SUPPORT PHONE NUMBER]")).toBeUndefined());
   it("can link a supplied telephone number", () => expect(supportPhoneHref("+47 123 45 678")).toBe("tel:+4712345678"));
 });

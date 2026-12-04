@@ -11,7 +11,7 @@
 - [x] Make the public site, pricing, accounts and dashboard consistent with free early access.
 - [x] Align legal pages, cancellation and refund information without claiming provider approval.
 - [x] Verify public pages, plan selectors, account preview and mobile layouts (17 tests; browser flow including persistence, backups and a signed-in test account).
-- [ ] Replace visible legal entity, legal form, street, postal code, support phone, company registration and VAT placeholders with verified official details (waiting on owner).
+- [x] Use owner-confirmed individual operator identity and omit unknown street, postal code, support phone, registration and VAT fields without inventing values.
 - [ ] Obtain written Paddle eligibility approval, including its phone-services restriction and individual seller eligibility (waiting on Paddle).
 - [ ] Activate payments only after provider approval and operational companionship service (waiting on approval and paid-plan activation).
 
@@ -38,4 +38,9 @@ Previous payment link configuration has been removed; this review pass does not 
 - [x] Verify all locale links, support storage and email send, accessibility and Paddle requirements.
 - [x] Review official Paddle domain requirements and apply fixable website changes; approval still requires eligibility and verified business details.
 - [x] Apply verifiable website requirements without guaranteeing approval, inventing company details or pretending checkout is connected.
-- [ ] Publish localized changes only when the owner requests it; this pass leaves the live site unchanged (intentionally not published).
+- [x] Owner requested deployment of the operator update; publishing will be requested after verification.
+
+## Confirmed operator follow-up
+- [x] Update shared operator identity, all localized policies and footer; omit unknown details.
+- [x] Clarify consumer SaaS matching and automated phone-call delivery without implying provider approval.
+- [x] Verify policy pages: 31 targeted tests pass; all 21 localized legal/contact/support pages, footer navigation and mobile reflow checked; deployment ready to request.

@@ -1,32 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { operator, operatorAddressLines, operatorLine } from "@/lib/operator";
+import { legalConfig, operator, operatorAddressLines, operatorLine } from "@/lib/operator";
 
-describe("public operator details", () => {
-  it("keeps the published name, town and country", () => {
-    expect(operator.name).toBe("Kjell Mersland");
+describe("owner-confirmed operator details", () => {
+  it("uses Kjell Mersland as the legal operator", () => expect(legalConfig.LEGAL_ENTITY_LINE).toBe("Kjell Mersland"));
+  it("retains the confirmed location", () => {
     expect(operator.town).toBe("Gabin");
     expect(operator.country).toBe("Poland");
+    expect(operatorLine).toBe("Kjell Mersland, Gabin, Poland");
+    expect(operatorAddressLines).toEqual(["Kjell Mersland", "Gabin", "Poland"]);
   });
-
-  it("shows the missing street and postal code as visible placeholders", () => {
-    expect(operator.streetAddress).toBe("[STREET ADDRESS]");
-    expect(operator.postalCode).toBe("[POSTAL CODE]");
-    expect(operatorLine).toBe(
-      "Kjell Mersland, [STREET ADDRESS], [POSTAL CODE], Gabin, Poland",
-    );
+  it("uses the confirmed individual status without claiming JDG registration", () => {
+    expect(legalConfig.LEGAL_FORM).toBe("Sole trader / individual (operating as Kjell Mersland until formal registration of jednoosobowa działalność gospodarcza in Poland)");
   });
-
-  it("shows missing phone, registration and VAT details as placeholders", () => {
-    expect(operator.supportPhone).toBe("[SUPPORT PHONE NUMBER including country code]");
-    expect(operator.registrationNumber).toBe(
-      "[ORGANISATION / COMPANY REGISTRATION NUMBER, if applicable]",
-    );
-    expect(operator.vatNumber).toBe("[VAT NUMBER, if registered; otherwise omit this line]");
+  it("omits unknown street and postal code", () => {
+    expect(operator.streetAddress).toBe("");
+    expect(operator.postalCode).toBe("");
   });
-
-  it("prints the address on four lines, name first and country last", () => {
-    expect(operatorAddressLines[0]).toBe("Kjell Mersland");
-    expect(operatorAddressLines[1]).toBe("[STREET ADDRESS]");
-    expect(operatorAddressLines[3]).toBe("Poland");
+  it("omits unknown phone, organisation number and VAT", () => {
+    expect(operator.supportPhone).toBe("");
+    expect(operator.registrationNumber).toBe("");
+    expect(operator.vatNumber).toBe("");
   });
+  it("uses the confirmed support email", () => expect(operator.supportEmail).toBe("support@dailypeers.com"));
 });

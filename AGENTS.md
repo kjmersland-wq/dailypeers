@@ -49,3 +49,5 @@ use the editor.
 - Gate email and Google signup with unchecked policy acceptance; only a verified payment integration may enable checkout or the subscription portal, because account creation must never imply a paid trial.
 
 - Contact and Support share one stored-submission action and a fixed recipient sourced from legalConfig; preserve visitor reply-to and stored messages on email failure, because delivery must never lose support requests.
+
+- Render operator contact fields from the shared legal configuration only when nonempty, and filter missing address parts; this prevents incomplete legal rows and fabricated contact links.

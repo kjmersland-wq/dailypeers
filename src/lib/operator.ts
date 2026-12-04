@@ -1,16 +1,16 @@
-/** Missing official details remain visible; never infer them from the brand. */
+/** Owner-confirmed identity; omit unknown official details rather than inventing them. */
 export const legalConfig = {
   LEGAL_DISPLAY_NAME: "Kjell Mersland",
-  LEGAL_ENTITY_LINE: "[LEGAL ENTITY NAME — registered company name if applicable, otherwise sole trader: Kjell Mersland]",
-  LEGAL_FORM: "[sole trader / limited company / other — insert official form]",
-  ORG_NUMBER: "[ORGANISATION / COMPANY REGISTRATION NUMBER, if applicable]",
-  VAT_NUMBER: "[VAT NUMBER, if registered; otherwise omit this line]",
-  STREET_ADDRESS: "[STREET ADDRESS]",
-  POSTAL_CODE: "[POSTAL CODE]",
+  LEGAL_ENTITY_LINE: "Kjell Mersland",
+  LEGAL_FORM: "Sole trader / individual (operating as Kjell Mersland until formal registration of jednoosobowa działalność gospodarcza in Poland)",
+  ORG_NUMBER: "",
+  VAT_NUMBER: "",
+  STREET_ADDRESS: "",
+  POSTAL_CODE: "",
   CITY: "Gabin",
   COUNTRY: "Poland",
   SUPPORT_EMAIL: "support@dailypeers.com",
-  SUPPORT_PHONE: "[SUPPORT PHONE NUMBER including country code]",
+  SUPPORT_PHONE: "",
   PRIVACY_EMAIL: "support@dailypeers.com",
   PADDLE_BUYER_SUPPORT: "https://www.paddle.net",
 } as const;
@@ -21,6 +21,9 @@ export const operator = {
   supportEmail: legalConfig.SUPPORT_EMAIL, supportPhone: legalConfig.SUPPORT_PHONE,
   registrationNumber: legalConfig.ORG_NUMBER, vatNumber: legalConfig.VAT_NUMBER,
 };
-export const operatorLine = [operator.name, operator.streetAddress, operator.postalCode, `${operator.town}, ${operator.country}`].join(", ");
-export const operatorAddressLines = [operator.name, operator.streetAddress, `${operator.postalCode} ${operator.town}`, operator.country];
-export const supportPhoneHref = (phone: string) => phone.includes("[") ? undefined : `tel:${phone.replace(/[^+\d]/g, "")}`;
+export const operatorLine = [operator.name, operator.streetAddress, operator.postalCode, `${operator.town}, ${operator.country}`].filter(Boolean).join(", ");
+export const operatorAddressLines = [operator.name, operator.streetAddress, [operator.postalCode, operator.town].filter(Boolean).join(" "), operator.country].filter(Boolean);
+export const supportPhoneHref = (phone: string): string | undefined => {
+  const number = phone.replace(/[^+\d]/g, "");
+  return phone.includes("[") || !/\d/.test(number) ? undefined : `tel:${number}`;
+};

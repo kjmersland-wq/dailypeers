@@ -9,7 +9,7 @@ export const plans = [
     name: "Plus",
     monthly: 29,
     description: "More ways to stay connected.",
-    features: ["Everything in Basis", "Optional wellbeing check-ins with consent", "Activity and outing ideas", "Suggestions only — no bookings"],
+    features: ["Everything in Basis", "Optional wellbeing check-ins with consent", "Gentle conversation prompts", "Consent-based family updates"],
   },
 ];
 export const trialDays = 14;
@@ -56,4 +56,12 @@ export const subscriptionIsActive = (s: SubLike | null | undefined, now = Date.n
   if (["active", "trialing", "past_due"].includes(s.status)) return end === null || end > now;
   if (s.status === "canceled") return end !== null && end > now;
   return false;
+};
+
+/** Only owner-supplied currencies and prices; no inferred exchange rates. */
+export const billingCurrencies = [{ code: "EUR", symbol: "€" }, { code: "USD", symbol: "$" }] as const;
+export const priceFor = (plan: string, annual: boolean, currency: Currency) => {
+  const found = plans.find(p => p.name === plan);
+  const unit = billingCurrencies.find(c => c.code === currency);
+  return found && unit ? { currency: unit.code, symbol: unit.symbol, amount: annual ? annualPrice(found.monthly) : found.monthly } : null;
 };

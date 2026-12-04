@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MarketingPage } from "@/components/dailypeers/marketing";
-import { pageMeta } from "@/lib/dailypeers";
+import { RootRedirect } from "@/components/dailypeers/root-redirect";
+import { localeHead } from "@/lib/i18n/locales";
 export const Route = createFileRoute("/features")({
-  head: () => pageMeta("Companionship features", "Daily calls, familiar local peers, family support and optional Plus check-ins and activity ideas. No app needed."),
-  component: () => <MarketingPage kind="features" />,
+  head: () => localeHead("en","features","DailyPeers — Features","DailyPeers: scheduled companionship phone conversations for older adults. No app needed."),
+  component: () => <RootRedirect page="features" />,
 });

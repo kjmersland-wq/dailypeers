@@ -1,4 +1,5 @@
 import { Body, Container, Head, Heading, Html, Preview, Text, Hr } from '@react-email/components'
+import { legalConfig } from '../operator'
 import type { TemplateEntry } from './registry'
 
 interface Props { name?: string; email?: string; message?: string }
@@ -26,7 +27,7 @@ export const template = {
   component: ContactNotification,
   subject: (d: Record<string, any>) => `New DailyPeers message from ${d['name'] ?? 'a visitor'}`,
   displayName: 'Contact form notification',
-  to: 'kjmersland@gmail.com',
+  to: legalConfig.SUPPORT_EMAIL,
   previewData: { name: 'Anna', email: 'anna@example.com', message: 'Hello! I would like to know more about Plus.' },
 } satisfies TemplateEntry
 

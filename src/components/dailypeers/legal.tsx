@@ -25,7 +25,7 @@ export function LegalPage({
   const titles: Record<string, string> = { "Terms of Service": "Bruksvilkår", "Privacy Policy": "Personvernerklæring", "Refund Policy": "Angrerett, oppsigelse og refusjon", "Legal / Impressum": "Juridisk informasjon / Impressum" };
   return (
     <Site>
-      <Intro eyebrow={t(eyebrow, "Tydelig og enkelt")} title={t(title, titles[title] ?? title)} description={t(description, "Les om rettighetene dine, tjenesten og hvordan du får hjelp.")} />
+      <Intro eyebrow={t(eyebrow, "Tydelig og enkelt")} title={t(title, titles[title] ?? title)} description={t("Read about your rights, the service and how to get help.", "Les om rettighetene dine, tjenesten og hvordan du får hjelp.")} />
       <section className="section">
         <div className="container legal-body">
           <p className="legal-updated">{t("Last updated", "Sist oppdatert")}: {t(legalUpdated, "4. desember 2026")}</p>

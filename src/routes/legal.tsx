@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalPage } from "@/components/dailypeers/legal";
-import { ImpressumContent } from "@/components/dailypeers/policy-content";
-import { pageMeta } from "@/lib/dailypeers";
+import { RootRedirect } from "@/components/dailypeers/root-redirect";
+import { localeHead } from "@/lib/i18n/locales";
 export const Route = createFileRoute("/legal")({
-  head: () => pageMeta("Legal / Impressum", "DailyPeers operator identity, contact details and planned Paddle purchase arrangement."),
-  component: () => <LegalPage eyebrow="Clear and fair" title="Legal / Impressum" description="DailyPeers operator identity, contact details and planned Paddle purchase arrangement."><ImpressumContent /></LegalPage>,
+  head: () => localeHead("en","legal","DailyPeers — Legal","DailyPeers: scheduled companionship phone conversations for older adults. No app needed."),
+  component: () => <RootRedirect page="legal" />,
 });

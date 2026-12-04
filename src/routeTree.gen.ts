@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -24,13 +25,35 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as LocaleIndexRouteImport } from './routes/$locale.index'
+import { Route as LocaleAboutRouteImport } from './routes/$locale.about'
+import { Route as LocaleContactRouteImport } from './routes/$locale.contact'
+import { Route as LocaleFeaturesRouteImport } from './routes/$locale.features'
+import { Route as LocaleForFamiliesRouteImport } from './routes/$locale.for-families'
+import { Route as LocaleHowItWorksRouteImport } from './routes/$locale.how-it-works'
+import { Route as LocaleLegalRouteImport } from './routes/$locale.legal'
+import { Route as LocaleLoginRouteImport } from './routes/$locale.login'
+import { Route as LocaleMyDayRouteImport } from './routes/$locale.my-day'
+import { Route as LocalePricingRouteImport } from './routes/$locale.pricing'
+import { Route as LocalePrivacyRouteImport } from './routes/$locale.privacy'
+import { Route as LocaleRefundRouteImport } from './routes/$locale.refund'
+import { Route as LocaleRefundPolicyRouteImport } from './routes/$locale.refund-policy'
+import { Route as LocaleSignupRouteImport } from './routes/$locale.signup'
+import { Route as LocaleSupportRouteImport } from './routes/$locale.support'
+import { Route as LocaleTermsRouteImport } from './routes/$locale.terms'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleRoute = LocaleRouteImport.update({
+  id: '/$locale',
+  path: '/$locale',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -102,10 +125,95 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleIndexRoute = LocaleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleAboutRoute = LocaleAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleContactRoute = LocaleContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleFeaturesRoute = LocaleFeaturesRouteImport.update({
+  id: '/features',
+  path: '/features',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleForFamiliesRoute = LocaleForFamiliesRouteImport.update({
+  id: '/for-families',
+  path: '/for-families',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleHowItWorksRoute = LocaleHowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleLegalRoute = LocaleLegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleLoginRoute = LocaleLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleMyDayRoute = LocaleMyDayRouteImport.update({
+  id: '/my-day',
+  path: '/my-day',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocalePricingRoute = LocalePricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocalePrivacyRoute = LocalePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleRefundRoute = LocaleRefundRouteImport.update({
+  id: '/refund',
+  path: '/refund',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleRefundPolicyRoute = LocaleRefundPolicyRouteImport.update({
+  id: '/refund-policy',
+  path: '/refund-policy',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleSignupRoute = LocaleSignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleSupportRoute = LocaleSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleTermsRoute = LocaleTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => LocaleRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
@@ -121,6 +229,7 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleRouteWithChildren
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/features': typeof FeaturesRoute
@@ -134,8 +243,25 @@ export interface FileRoutesByFullPath {
   '/refund': typeof RefundRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/signup': typeof SignupRoute
+  '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/$locale/about': typeof LocaleAboutRoute
+  '/$locale/contact': typeof LocaleContactRoute
+  '/$locale/features': typeof LocaleFeaturesRoute
+  '/$locale/for-families': typeof LocaleForFamiliesRoute
+  '/$locale/how-it-works': typeof LocaleHowItWorksRoute
+  '/$locale/legal': typeof LocaleLegalRoute
+  '/$locale/login': typeof LocaleLoginRoute
+  '/$locale/my-day': typeof LocaleMyDayRoute
+  '/$locale/pricing': typeof LocalePricingRoute
+  '/$locale/privacy': typeof LocalePrivacyRoute
+  '/$locale/refund': typeof LocaleRefundRoute
+  '/$locale/refund-policy': typeof LocaleRefundPolicyRoute
+  '/$locale/signup': typeof LocaleSignupRoute
+  '/$locale/support': typeof LocaleSupportRoute
+  '/$locale/terms': typeof LocaleTermsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/$locale/': typeof LocaleIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -153,14 +279,32 @@ export interface FileRoutesByTo {
   '/refund': typeof RefundRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/signup': typeof SignupRoute
+  '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/$locale/about': typeof LocaleAboutRoute
+  '/$locale/contact': typeof LocaleContactRoute
+  '/$locale/features': typeof LocaleFeaturesRoute
+  '/$locale/for-families': typeof LocaleForFamiliesRoute
+  '/$locale/how-it-works': typeof LocaleHowItWorksRoute
+  '/$locale/legal': typeof LocaleLegalRoute
+  '/$locale/login': typeof LocaleLoginRoute
+  '/$locale/my-day': typeof LocaleMyDayRoute
+  '/$locale/pricing': typeof LocalePricingRoute
+  '/$locale/privacy': typeof LocalePrivacyRoute
+  '/$locale/refund': typeof LocaleRefundRoute
+  '/$locale/refund-policy': typeof LocaleRefundPolicyRoute
+  '/$locale/signup': typeof LocaleSignupRoute
+  '/$locale/support': typeof LocaleSupportRoute
+  '/$locale/terms': typeof LocaleTermsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/$locale': typeof LocaleIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/$locale': typeof LocaleRouteWithChildren
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/features': typeof FeaturesRoute
@@ -174,14 +318,32 @@ export interface FileRoutesById {
   '/refund': typeof RefundRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/signup': typeof SignupRoute
+  '/support': typeof SupportRoute
   '/terms': typeof TermsRoute
+  '/$locale/about': typeof LocaleAboutRoute
+  '/$locale/contact': typeof LocaleContactRoute
+  '/$locale/features': typeof LocaleFeaturesRoute
+  '/$locale/for-families': typeof LocaleForFamiliesRoute
+  '/$locale/how-it-works': typeof LocaleHowItWorksRoute
+  '/$locale/legal': typeof LocaleLegalRoute
+  '/$locale/login': typeof LocaleLoginRoute
+  '/$locale/my-day': typeof LocaleMyDayRoute
+  '/$locale/pricing': typeof LocalePricingRoute
+  '/$locale/privacy': typeof LocalePrivacyRoute
+  '/$locale/refund': typeof LocaleRefundRoute
+  '/$locale/refund-policy': typeof LocaleRefundPolicyRoute
+  '/$locale/signup': typeof LocaleSignupRoute
+  '/$locale/support': typeof LocaleSupportRoute
+  '/$locale/terms': typeof LocaleTermsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/$locale/': typeof LocaleIndexRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$locale'
     | '/about'
     | '/contact'
     | '/features'
@@ -195,8 +357,25 @@ export interface FileRouteTypes {
     | '/refund'
     | '/refund-policy'
     | '/signup'
+    | '/support'
     | '/terms'
+    | '/$locale/about'
+    | '/$locale/contact'
+    | '/$locale/features'
+    | '/$locale/for-families'
+    | '/$locale/how-it-works'
+    | '/$locale/legal'
+    | '/$locale/login'
+    | '/$locale/my-day'
+    | '/$locale/pricing'
+    | '/$locale/privacy'
+    | '/$locale/refund'
+    | '/$locale/refund-policy'
+    | '/$locale/signup'
+    | '/$locale/support'
+    | '/$locale/terms'
     | '/dashboard'
+    | '/$locale/'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -214,13 +393,31 @@ export interface FileRouteTypes {
     | '/refund'
     | '/refund-policy'
     | '/signup'
+    | '/support'
     | '/terms'
+    | '/$locale/about'
+    | '/$locale/contact'
+    | '/$locale/features'
+    | '/$locale/for-families'
+    | '/$locale/how-it-works'
+    | '/$locale/legal'
+    | '/$locale/login'
+    | '/$locale/my-day'
+    | '/$locale/pricing'
+    | '/$locale/privacy'
+    | '/$locale/refund'
+    | '/$locale/refund-policy'
+    | '/$locale/signup'
+    | '/$locale/support'
+    | '/$locale/terms'
     | '/dashboard'
+    | '/$locale'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/$locale'
     | '/about'
     | '/contact'
     | '/features'
@@ -234,14 +431,32 @@ export interface FileRouteTypes {
     | '/refund'
     | '/refund-policy'
     | '/signup'
+    | '/support'
     | '/terms'
+    | '/$locale/about'
+    | '/$locale/contact'
+    | '/$locale/features'
+    | '/$locale/for-families'
+    | '/$locale/how-it-works'
+    | '/$locale/legal'
+    | '/$locale/login'
+    | '/$locale/my-day'
+    | '/$locale/pricing'
+    | '/$locale/privacy'
+    | '/$locale/refund'
+    | '/$locale/refund-policy'
+    | '/$locale/signup'
+    | '/$locale/support'
+    | '/$locale/terms'
     | '/_authenticated/dashboard'
+    | '/$locale/'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  LocaleRoute: typeof LocaleRouteWithChildren
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   FeaturesRoute: typeof FeaturesRoute
@@ -255,6 +470,7 @@ export interface RootRouteChildren {
   RefundRoute: typeof RefundRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   SignupRoute: typeof SignupRoute
+  SupportRoute: typeof SupportRoute
   TermsRoute: typeof TermsRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
@@ -266,6 +482,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale': {
+      id: '/$locale'
+      path: '/$locale'
+      fullPath: '/$locale'
+      preLoaderRoute: typeof LocaleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -366,12 +589,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$locale/': {
+      id: '/$locale/'
+      path: '/'
+      fullPath: '/$locale/'
+      preLoaderRoute: typeof LocaleIndexRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/about': {
+      id: '/$locale/about'
+      path: '/about'
+      fullPath: '/$locale/about'
+      preLoaderRoute: typeof LocaleAboutRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/contact': {
+      id: '/$locale/contact'
+      path: '/contact'
+      fullPath: '/$locale/contact'
+      preLoaderRoute: typeof LocaleContactRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/features': {
+      id: '/$locale/features'
+      path: '/features'
+      fullPath: '/$locale/features'
+      preLoaderRoute: typeof LocaleFeaturesRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/for-families': {
+      id: '/$locale/for-families'
+      path: '/for-families'
+      fullPath: '/$locale/for-families'
+      preLoaderRoute: typeof LocaleForFamiliesRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/how-it-works': {
+      id: '/$locale/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/$locale/how-it-works'
+      preLoaderRoute: typeof LocaleHowItWorksRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/legal': {
+      id: '/$locale/legal'
+      path: '/legal'
+      fullPath: '/$locale/legal'
+      preLoaderRoute: typeof LocaleLegalRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/login': {
+      id: '/$locale/login'
+      path: '/login'
+      fullPath: '/$locale/login'
+      preLoaderRoute: typeof LocaleLoginRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/my-day': {
+      id: '/$locale/my-day'
+      path: '/my-day'
+      fullPath: '/$locale/my-day'
+      preLoaderRoute: typeof LocaleMyDayRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/pricing': {
+      id: '/$locale/pricing'
+      path: '/pricing'
+      fullPath: '/$locale/pricing'
+      preLoaderRoute: typeof LocalePricingRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/privacy': {
+      id: '/$locale/privacy'
+      path: '/privacy'
+      fullPath: '/$locale/privacy'
+      preLoaderRoute: typeof LocalePrivacyRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/refund': {
+      id: '/$locale/refund'
+      path: '/refund'
+      fullPath: '/$locale/refund'
+      preLoaderRoute: typeof LocaleRefundRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/refund-policy': {
+      id: '/$locale/refund-policy'
+      path: '/refund-policy'
+      fullPath: '/$locale/refund-policy'
+      preLoaderRoute: typeof LocaleRefundPolicyRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/signup': {
+      id: '/$locale/signup'
+      path: '/signup'
+      fullPath: '/$locale/signup'
+      preLoaderRoute: typeof LocaleSignupRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/support': {
+      id: '/$locale/support'
+      path: '/support'
+      fullPath: '/$locale/support'
+      preLoaderRoute: typeof LocaleSupportRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/terms': {
+      id: '/$locale/terms'
+      path: '/terms'
+      fullPath: '/$locale/terms'
+      preLoaderRoute: typeof LocaleTermsRouteImport
+      parentRoute: typeof LocaleRoute
     }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
@@ -401,9 +743,51 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface LocaleRouteChildren {
+  LocaleAboutRoute: typeof LocaleAboutRoute
+  LocaleContactRoute: typeof LocaleContactRoute
+  LocaleFeaturesRoute: typeof LocaleFeaturesRoute
+  LocaleForFamiliesRoute: typeof LocaleForFamiliesRoute
+  LocaleHowItWorksRoute: typeof LocaleHowItWorksRoute
+  LocaleLegalRoute: typeof LocaleLegalRoute
+  LocaleLoginRoute: typeof LocaleLoginRoute
+  LocaleMyDayRoute: typeof LocaleMyDayRoute
+  LocalePricingRoute: typeof LocalePricingRoute
+  LocalePrivacyRoute: typeof LocalePrivacyRoute
+  LocaleRefundRoute: typeof LocaleRefundRoute
+  LocaleRefundPolicyRoute: typeof LocaleRefundPolicyRoute
+  LocaleSignupRoute: typeof LocaleSignupRoute
+  LocaleSupportRoute: typeof LocaleSupportRoute
+  LocaleTermsRoute: typeof LocaleTermsRoute
+  LocaleIndexRoute: typeof LocaleIndexRoute
+}
+
+const LocaleRouteChildren: LocaleRouteChildren = {
+  LocaleAboutRoute: LocaleAboutRoute,
+  LocaleContactRoute: LocaleContactRoute,
+  LocaleFeaturesRoute: LocaleFeaturesRoute,
+  LocaleForFamiliesRoute: LocaleForFamiliesRoute,
+  LocaleHowItWorksRoute: LocaleHowItWorksRoute,
+  LocaleLegalRoute: LocaleLegalRoute,
+  LocaleLoginRoute: LocaleLoginRoute,
+  LocaleMyDayRoute: LocaleMyDayRoute,
+  LocalePricingRoute: LocalePricingRoute,
+  LocalePrivacyRoute: LocalePrivacyRoute,
+  LocaleRefundRoute: LocaleRefundRoute,
+  LocaleRefundPolicyRoute: LocaleRefundPolicyRoute,
+  LocaleSignupRoute: LocaleSignupRoute,
+  LocaleSupportRoute: LocaleSupportRoute,
+  LocaleTermsRoute: LocaleTermsRoute,
+  LocaleIndexRoute: LocaleIndexRoute,
+}
+
+const LocaleRouteWithChildren =
+  LocaleRoute._addFileChildren(LocaleRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  LocaleRoute: LocaleRouteWithChildren,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   FeaturesRoute: FeaturesRoute,
@@ -417,6 +801,7 @@ const rootRouteChildren: RootRouteChildren = {
   RefundRoute: RefundRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   SignupRoute: SignupRoute,
+  SupportRoute: SupportRoute,
   TermsRoute: TermsRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }

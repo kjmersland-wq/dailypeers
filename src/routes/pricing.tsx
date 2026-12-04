@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MarketingPage } from "@/components/dailypeers/marketing";
-import { pageMeta } from "@/lib/dailypeers";
+import { RootRedirect } from "@/components/dailypeers/root-redirect";
+import { localeHead } from "@/lib/i18n/locales";
 export const Route = createFileRoute("/pricing")({
-  head: () => pageMeta("Basis and Plus pricing", "Basis €19 / $19 monthly or €190 / $190 yearly; Plus €29 / $29 monthly or €290 / $290 yearly. 14-day trial at launch. Cancel anytime."),
-  component: () => <MarketingPage kind="pricing" />,
+  head: () => localeHead("en","pricing","DailyPeers — Pricing","DailyPeers: scheduled companionship phone conversations for older adults. No app needed."),
+  component: () => <RootRedirect page="pricing" />,
 });

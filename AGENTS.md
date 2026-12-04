@@ -39,11 +39,13 @@ use the editor.
 - Price IDs are `<plan>_<monthly|yearly>_<eur|usd>` built by priceIdFor in src/lib/dailypeers.ts; first-time subscribers get the trialDays free trial; one active subscription per account.
 - Contact form submits through sendContactMessage (src/lib/contact.functions.ts): server inserts into public.contact_submissions, then emails the owner via the fixed-recipient contact-notification template with reply-to set to the visitor; keeps leads stored even if email fails.
 - Legal pages share LegalPage and both refund URLs render the same RefundContent; this prevents conflicting refund promises.
-- During provider review, describe the actual intended call-based companionship SaaS and Paddle purchase terms with explicit unavailable-checkout disclosures; never imply approval or activate a trial through account creation, because marketing cannot establish provider eligibility or operational delivery.
+- Use neutral phone-companionship marketing and Paddle order terms, with honest checkout-connectivity disclosure at the account/purchase boundary; never imply approval or activate a trial through account creation, because copy cannot establish provider eligibility or delivery.
 - App emails use the server-only managed send helper and React Email registry; keep /lovable/* self-authenticating and bypass app guards, with no email queues or email database tables, because delivery and suppression are managed by Lovable.
 
-- The index route renders public companionship marketing; /my-day retains the usable Companion and its validated browser-local backups. Keep storage after hydration and disclose no account sync, because existing notes must remain accessible without implying Cloud persistence.
+- Root and legacy public URLs redirect to locale-prefixed content; locale leaf files retain independent metadata. Locale my-day routes preserve browser-local Companion backups without account sync, because saved notes must survive navigation and language changes.
 - Public Basis and Plus features describe the intended phone-based companionship product, with launch status explicitly unavailable until operational; wording must not disguise telephony as a different product to obtain approval.
 
-- Share language state through LanguageProvider, legal identity through legalConfig and bilingual policy content through shared blocks; this keeps navigation, placeholders and refund aliases consistent.
+- Derive language from the validated locale route; use shared translation dictionaries, typed routeTargets and localeHead for equivalent-page switching, canonical and hreflang. Keep legal identity shared and permit explicitly labelled legal summaries with English links, because translations must not fork the product or obscure authoritative text.
 - Gate email and Google signup with unchecked policy acceptance; only a verified payment integration may enable checkout or the subscription portal, because account creation must never imply a paid trial.
+
+- Contact and Support share one stored-submission action and a fixed recipient sourced from legalConfig; preserve visitor reply-to and stored messages on email failure, because delivery must never lose support requests.

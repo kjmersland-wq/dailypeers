@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { legalConfig } from "./operator";
 import { contactSchema } from "./contact";
 
 export const sendContactMessage = createServerFn({ method: "POST" })
@@ -13,7 +14,7 @@ export const sendContactMessage = createServerFn({ method: "POST" })
     }
     try {
       const { sendTemplateEmail } = await import("./email-templates/send-email");
-      await sendTemplateEmail("contact-notification", "kjmersland@gmail.com", {
+      await sendTemplateEmail("contact-notification", legalConfig.SUPPORT_EMAIL, {
         templateData: data,
         idempotencyKey: `contact-notification-${id}`,
         replyTo: data.email,

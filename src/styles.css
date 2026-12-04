@@ -1224,3 +1224,17 @@ button, a, label { letter-spacing: 0; }
   .accessibility-controls { gap: 8px; }
   .accessibility-controls button { padding-inline: 10px; }
 }
+/* Locale controls retain generous targets without crowding the mobile header. */
+.mobile-language { display: none; }
+.billing-currency-label { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.support-mail { display: inline-flex; min-height: 44px; align-items: center; font-size: 1.125rem; text-decoration: underline; }
+.language-switcher { max-width: 100%; flex-wrap: wrap; }
+@media (max-width: 1200px) { .nav-links.mobile-open .mobile-language { display: block; margin-top: 12px; } }
+@media (max-width: 600px) {
+  .accessibility-controls { justify-content: flex-start; }
+  .accessibility-controls > .language-switcher { flex-basis: auto; }
+  .currency-select { min-height: 48px; }
+}
+h1, h2, h3 { overflow-wrap: anywhere; }
+.persistent-help { position: fixed; right: 16px; bottom: 16px; z-index: 40; min-height: 48px; box-shadow: var(--shadow-soft); border: 2px solid var(--primary-foreground); }
+.footer { padding-bottom: 88px; }

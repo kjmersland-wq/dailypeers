@@ -1,7 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Companion } from "@/components/dailypeers/companion";
-import { pageMeta } from "@/lib/dailypeers";
-export const Route = createFileRoute("/my-day")({
-  head: () => pageMeta("My daily planner and journal", "Your free browser-local daily planner, journal and routines. Notes are not synced to your account."),
-  component: Companion,
-});
+import { RootRedirect } from "@/components/dailypeers/root-redirect";
+import { localeHead } from "@/lib/i18n/locales";
+export const Route = createFileRoute("/my-day")({ head: () => localeHead("en","my-day","My daily tools","DailyPeers private browser-local planner, journal and routines."), component: () => <RootRedirect page="my-day" /> });

@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { Link, useNavigate } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
+import { Link } from "./locale-link";
 import { ArrowRight, CalendarDays, Check, Phone, Smile, Heart, Sun, Moon, UserPlus, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Site, Availability } from "./site";
@@ -12,7 +13,7 @@ import { canProceed, paddlePortalUrl } from "@/lib/paddle";
 import { legalConfig } from "@/lib/operator";
 const safeRedirect = (r?: string) => (r && r.startsWith("/") && !r.startsWith("//") ? r : "/dashboard");
 export function Account({ signup = false, redirect, initialPlan = "basis", initialPeriod = "monthly", initialCurrency = "EUR", recovery = false }: { signup?: boolean; redirect?: string | undefined; initialPlan?: "basis" | "plus"; initialPeriod?: "monthly" | "yearly"; initialCurrency?: Currency; recovery?: boolean }) {
-  const navigate = useNavigate(); const { t } = useLanguage();
+  const navigate = useNavigate(); const { t, locale, m } = useLanguage();
   const [message, setMessage] = useState(""); const [error, setError] = useState(""); const [busy, setBusy] = useState(false);
   const [accepted, setAccepted] = useState(false); const [showPassword, setShowPassword] = useState(false);
   const [plan, setPlan] = useState(initialPlan); const [period, setPeriod] = useState(initialPeriod); const [currency, setCurrency] = useState(initialCurrency);
@@ -25,14 +26,14 @@ export function Account({ signup = false, redirect, initialPlan = "basis", initi
   const google = async () => {
     if (signup && !canProceed(accepted, busy)) return;
     setError(""); setBusy(true); sessionStorage.setItem("dp-after-login", target);
-    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/login" });
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + `/${locale}/login` });
     setBusy(false);
     if (result.error) setError(t("Google sign-in didn’t work. Please try again or use your email.", "Google-innlogging virket ikke. Prøv igjen eller bruk e-post."));
     else if (!result.redirected) navigate({ href: target, replace: true });
   };
   const forgot = async (email: string) => {
     setError(""); if (!email) return setError(t("Type your email address above first.", "Skriv inn e-postadressen ovenfor først."));
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/login?recover=true" });
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + `/${locale}/login?recover=true` });
     if (resetError) return setError(t("We could not send a reset link. Please try again.", "Vi kunne ikke sende en lenke. Prøv igjen."));
     setMessage(t("If that email has an account, a reset link is on its way.", "Hvis e-postadressen har en konto, er en lenke for nytt passord på vei."));
   };
@@ -40,7 +41,7 @@ export function Account({ signup = false, redirect, initialPlan = "basis", initi
     <h1>{recovery ? t("Choose a new password.", "Velg et nytt passord.") : signup ? t("A good day starts here.", "En god dag starter her.") : t("Welcome back.", "Velkommen tilbake.")}</h1>
     <p>{signup ? t("Choose a plan and create your account. Family can help, with the member’s agreement.", "Velg et abonnement og opprett kontoen din. Familien kan hjelpe, hvis deltakeren ønsker det.") : recovery ? t("Enter a new password with at least 8 characters.", "Skriv et nytt passord med minst 8 tegn.") : t("Sign in with Google or your email address.", "Logg inn med Google eller e-postadressen din.")}</p>
     {signup && <div className="signup-plan"><div className="form-field"><label htmlFor="chosen-plan">{t("Your plan", "Ditt abonnement")}</label><select id="chosen-plan" value={plan} onChange={e => setPlan(e.target.value === "plus" ? "plus" : "basis")}><option value="basis">Basis</option><option value="plus">Plus</option></select></div><div className="form-field"><label htmlFor="chosen-period">{t("Billing period", "Betalingsperiode")}</label><select id="chosen-period" value={period} onChange={e => setPeriod(e.target.value === "yearly" ? "yearly" : "monthly")}><option value="monthly">{t("Monthly", "Månedlig")}</option><option value="yearly">{t("Yearly", "Årlig")}</option></select></div><div className="form-field"><label htmlFor="chosen-currency">{t("Currency", "Valuta")}</label><select id="chosen-currency" value={currency} onChange={e => setCurrency(e.target.value === "USD" ? "USD" : "EUR")}><option value="EUR">EUR €</option><option value="USD">USD $</option></select></div>
-      <p><strong>{selected?.name} · {t("14 days free at launch", "14 dager gratis ved lansering")}</strong><br />{t("Then", "Deretter")} {currency === "EUR" ? "€" : "$"}{price} / {period === "yearly" ? t("year", "år") : t("month", "måned")}. {t("Renews until cancelled. Applicable taxes may be added at checkout. Payment details are requested by Paddle.com, the Merchant of Record. Cancel before the trial ends to avoid a charge.", "Fornyes til du sier opp. Gjeldende avgifter kan legges til ved betaling. Paddle.com er juridisk selger og ber om betalingsinformasjon. Si opp før prøveperioden er over for å unngå betaling.")}</p><Availability />
+      <p><strong>{selected?.name} · {t("14 days free", "14 dager gratis")}</strong><br />{t("Then", "Deretter")} {currency === "EUR" ? "€" : "$"}{price} {currency} / {period === "yearly" ? t("year", "år") : t("month", "måned")}. {t("Renews until cancelled. Applicable taxes may be added at checkout. Payment details are requested by Paddle.com, the Merchant of Record. Cancel before the trial ends to avoid a charge.", "Fornyes til du sier opp. Gjeldende avgifter kan legges til ved betaling. Paddle.com er juridisk selger og ber om betalingsinformasjon. Si opp før prøveperioden er over for å unngå betaling.")}</p><p className="mt-4">{m("tax")}</p><Availability />
       <div className="policy-acceptance"><input id="accept-policies" type="checkbox" name="policies" form="account-form" checked={accepted} required onChange={e => setAccepted(e.target.checked)} /><label htmlFor="accept-policies">{t("I agree to the", "Jeg godtar")} <Link to="/terms">{t("Terms of Service", "bruksvilkårene")}</Link>, <Link to="/privacy">{t("Privacy Policy", "personvernerklæringen")}</Link> {t("and", "og")} <Link to="/refund">{t("Refund Policy", "vilkårene for angrerett og refusjon")}</Link>.</label></div>
     </div>}
     {!recovery && <><Button type="button" variant="outline" size="lg" className="w-full mt-6" disabled={busy || (signup && !accepted)} onClick={google}>{t("Continue with Google", "Fortsett med Google")}</Button><p className="mt-4 text-center">{t("or use your email", "eller bruk e-post")}</p></>}
@@ -51,10 +52,10 @@ export function Account({ signup = false, redirect, initialPlan = "basis", initi
       try {
         if (recovery) { const { error: err } = await supabase.auth.updateUser({ password }); if (err) setError(t("We could not update your password. Request a new reset link or try again.", "Vi kunne ikke oppdatere passordet. Be om en ny lenke eller prøv igjen.")); else setMessage(t("Your password has been updated. You can now log in.", "Passordet er oppdatert. Du kan nå logge inn.")); }
         else if (signup) {
-          const { data, error: err } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + "/login", data: { full_name: String(f.get("name") ?? "").trim(), policies_accepted_at: new Date().toISOString(), policy_version: "2026-12-04", selected_plan: plan, selected_period: period, selected_currency: currency } } });
+          const { data, error: err } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin + `/${locale}/login`, data: { full_name: String(f.get("name") ?? "").trim(), policies_accepted_at: new Date().toISOString(), policy_version: "2026-12-04", selected_plan: plan, selected_period: period, selected_currency: currency } } });
           if (err) setError(t("We couldn’t create your account. Check your details and try again. If you already have an account, log in.", "Vi kunne ikke opprette kontoen. Kontroller opplysningene og prøv igjen. Hvis du har en konto, logg inn."));
           else if (data.session) navigate({ href: target, replace: true });
-          else setMessage(t("Almost there — check your inbox and confirm your email using the link. Then log in here. No payment has been taken and no trial has started.", "Nesten ferdig – sjekk innboksen og bekreft e-postadressen med lenken. Logg deretter inn her. Ingen betaling er tatt, og ingen prøveperiode har startet."));
+          else setMessage(t("Almost there — check your inbox and confirm your email using the link. Then log in here.", "Nesten ferdig – sjekk innboksen og bekreft e-postadressen med lenken. Logg deretter inn her."));
         } else { const { error: err } = await supabase.auth.signInWithPassword({ email, password }); if (err) setError(t("That email and password don’t match. Please try again.", "E-post og passord stemmer ikke. Prøv igjen.")); else navigate({ href: target, replace: true }); }
       } catch { setError(t("We couldn’t connect. Please try again.", "Vi fikk ikke kontakt. Prøv igjen.")); } finally { setBusy(false); }
     }}>
@@ -243,7 +244,7 @@ export function Dashboard() {
                 </div>
               )}
             </section>
-            <SubscriptionPanel />
+
           </div>
         </div>
       </div>
@@ -266,22 +267,5 @@ function SignOutButton() {
     >
       Log out
     </Button>
-  );
-}
-function SubscriptionPanel() {
-  return (
-    <section className="dashboard-panel">
-      <h2>Subscriptions at launch</h2>
-      <p className="text-muted-foreground text-sm">
-        No subscription or trial is active through this site. Basis and Plus are planned subscriptions;
-        payments will be available only when the digital plans are ready and a payment provider has approved the product. Peer phone calls are not included in these plans.
-      </p>
-      <p className="text-muted-foreground text-sm mt-3">
-        Questions? Use our <Link to="/contact" className="underline">contact form</Link>.
-      </p>
-      <Button variant="link" asChild>
-        <Link to="/pricing">See planned subscriptions <ArrowRight /></Link>
-      </Button>
-    </section>
   );
 }

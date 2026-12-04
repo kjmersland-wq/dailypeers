@@ -51,3 +51,5 @@ use the editor.
 - Contact and Support share one stored-submission action and a fixed recipient sourced from legalConfig; preserve visitor reply-to and stored messages on email failure, because delivery must never lose support requests.
 
 - Render operator contact fields from the shared legal configuration only when nonempty, and filter missing address parts; this prevents incomplete legal rows and fabricated contact links.
+
+- Share marketing image imports through src/lib/dailypeers-images.ts and alt text through locale messages; keep old asset pointers for published-version compatibility rather than deleting their media.

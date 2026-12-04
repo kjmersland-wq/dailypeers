@@ -71,8 +71,8 @@ export function Account({ signup = false, redirect, initialPlan = "basis", initi
   </div></Site>;
 }
 function ManageSubscription() {
-  const { t } = useLanguage();
-  return <section className="dashboard-panel"><h2>{t("Subscription", "Abonnement")}</h2><p>{t("No active subscription. Paddle checkout and the customer portal are not connected yet.", "Ingen aktivt abonnement. Paddle-betaling og kundeportalen er ikke koblet til ennå.")}</p>{paddlePortalUrl ? <Button asChild variant="outline"><a href={paddlePortalUrl}>{t("Manage subscription", "Administrer abonnement")}</a></Button> : <Button variant="outline" disabled>{t("Manage subscription — not available yet", "Administrer abonnement – ikke tilgjengelig ennå")}</Button>}<p>{t("For cancellation or refund help:", "For hjelp med oppsigelse eller refusjon:")} <Link to="/contact">{t("contact form", "kontaktskjema")}</Link>, <a href={`mailto:${legalConfig.SUPPORT_EMAIL}`}>{legalConfig.SUPPORT_EMAIL}</a> {t("or", "eller")} <a href={legalConfig.PADDLE_BUYER_SUPPORT}>paddle.net</a>.</p></section>;
+  const { t, m } = useLanguage();
+  return <section className="dashboard-panel"><h2>{t("Subscription", "Abonnement")}</h2><p>{m("subscriptionStatus")}</p>{paddlePortalUrl ? <Button asChild variant="outline"><a href={paddlePortalUrl}>{m("manageSubscription")}</a></Button> : <Button variant="outline" disabled>{m("manageSubscription")}</Button>}<p>{t("For cancellation or refund help:", "For hjelp med oppsigelse eller refusjon:")} <Link to="/contact">{t("contact form", "kontaktskjema")}</Link>, <a href={`mailto:${legalConfig.SUPPORT_EMAIL}`}>{legalConfig.SUPPORT_EMAIL}</a> {t("or", "eller")} <a href={legalConfig.PADDLE_BUYER_SUPPORT}>paddle.net</a>.</p></section>;
 }
 export function Dashboard() {
   const [editing, setEditing] = useState(false);
@@ -101,7 +101,7 @@ export function Dashboard() {
           </div>
         </div>
         <div className="preview-notice">
-          Your account is real; the circle, schedule, check-ins and activities below are examples. Changes last only while this page is open. No calls, invitations, trials or subscriptions are activated.
+          Your account is real; the circle, schedule, check-ins and activities below are examples. Changes last only while this page is open. No calls or invitations are sent from this dashboard. Creating an account does not start a subscription or trial.
         </div>
         {family && (
           <form
@@ -142,7 +142,7 @@ export function Dashboard() {
               <h2>Margaret’s familiar voices</h2>
               {[
                 { name: "Elizabeth", initial: "E", detail: "Enjoys gardening & a good book" },
-                { name: "George", initial: "G", detail: "Loves walking & local history" },
+                { name: "George", initial: "G", detail: "Loves music & local history" },
               ].map((p) => (
                 <div className="peer-row" key={p.name}>
                   <div className="peer-avatar">{p.initial}</div>
@@ -223,23 +223,22 @@ export function Dashboard() {
               <h2 className="flex items-center gap-2">
                 <CalendarDays size={19} /> Something to look forward to
               </h2>
-              <h3 className="text-base font-medium">A gentle walk & a cup of tea</h3>
+              <h3 className="text-base font-medium">A favourite song to share by phone</h3>
               <p className="text-muted-foreground text-sm mt-2 mb-4">
-                An idea for you and your peers.
+                An at-home conversation idea for your next call.
               </p>
               <Button variant="link" onClick={() => setEvent(!event)}>
-                {event ? "Hide details" : "See outing details"} <ArrowRight />
+                {event ? "Hide details" : "See conversation idea"} <ArrowRight />
               </Button>
               {event && (
                 <div className="event-details">
-                  <strong>Sample outing · Riverside park</strong>
+                  <strong>Sample conversation · A song and a memory</strong>
                   <p className="mt-2">
-                    Meet at the main park entrance at 11:00 on Saturday. Enjoy a 20-minute level
-                    walk, followed by tea at a nearby café.
+                    Think of a song that makes you smile. On your next phone call, share
+                    a memory it brings back and ask what your peers enjoy listening to.
                   </p>
                   <p className="mt-2">
-                    Example only — no event is booked. Local addresses will appear when the service
-                    is connected.
+                    This is a conversation prompt to enjoy from home, not an invitation to meet in person.
                   </p>
                 </div>
               )}

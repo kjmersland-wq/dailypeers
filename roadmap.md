@@ -48,3 +48,8 @@ Previous payment link configuration has been removed; this review pass does not 
 ## Final operator wording and product clarity
 - [x] Align exact sole-trader wording and describe software, phone delivery and optional local tools across all marketing pages.
 - [x] Verify 39 localized pages, footer navigation and mobile readability; 31 targeted tests pass; ready to request publishing.
+
+## Focused imagery and copy pass — do not publish
+- [x] Add five original indoor photographs with English, Bokmål and Polish alt text; replace every park image placement.
+- [x] Use Start CTAs, neutral honest account notices and at-home dashboard / planner examples; remove obsolete empty payment settings.
+- [x] Verify images across 27 localized screens, Start / signup safeguards, planner readback, signed-in test-user dashboard and 320–640px layouts; 47 tests pass. No publish requested.

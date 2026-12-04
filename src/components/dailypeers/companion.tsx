@@ -4,7 +4,7 @@ import { useLanguage } from "./language";
 import { BookOpen, CalendarDays, Check, Download, Flower2, Heart, Plus, Repeat2, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Site } from "./site";
-import walkAsset from "@/assets/walk.asset.json";
+import { images } from "@/lib/dailypeers-images";
 import { activityIdeas, emptyCompanion, emptyDay, localDateKey, restoreCompanion, toggleTask, type CompanionState, type DayPlan } from "@/lib/companion";
 
 const storageKey = "dp-companion-v1";
@@ -78,7 +78,7 @@ export function Companion() {
   return (
     <Site>
       <section className="relative overflow-hidden border-b border-border bg-secondary">
-        <img src={walkAsset.url} alt={m("walkAlt")} className="absolute inset-0 h-full w-full object-cover object-center" />
+        <img src={images.family} alt={m("familyHelpAlt")} loading="lazy" width={1200} height={912} className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="relative bg-background/90 py-8 sm:py-10">
           <div className="container">
             <p className="eyebrow"><Heart size={18} />{text("A little space for you")}</p>

@@ -42,8 +42,8 @@ export function toggleTask(day: DayPlan, id: string): DayPlan {
 }
 
 export const activityIdeas = [
-  { id: "fresh-air", title: "A little fresh air", category: "Movement", minutes: "10 minutes", description: "Enjoy a gentle walk at a pace that feels comfortable, or spend a quiet moment outdoors." },
-  { id: "hello", title: "A hello to someone you know", category: "Connection", minutes: "A few minutes", description: "Reach out to a friend or family member in your own way. A small hello can be enough." },
+  { id: "conversation", title: "A thought for your next call", category: "Connection", minutes: "5 minutes", description: "Choose a favourite memory, song or small moment to share during a friendly phone conversation." },
+  { id: "hello", title: "A hello to someone you know", category: "Connection", minutes: "A few minutes", description: "Phone a friend or family member if you feel like a chat. A small hello can be enough." },
   { id: "garden", title: "Something green", category: "At home", minutes: "10 minutes", description: "Water a plant, notice a new leaf, or enjoy the view from your window." },
   { id: "music", title: "A favourite song", category: "At home", minutes: "5 minutes", description: "Put on a song you love and give yourself a moment to listen." },
   { id: "memory", title: "A memory worth keeping", category: "Reflection", minutes: "10 minutes", description: "Write a few lines about a place, person or moment that makes you smile." },

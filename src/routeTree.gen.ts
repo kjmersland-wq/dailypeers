@@ -18,6 +18,7 @@ import { Route as ForFamiliesRouteImport } from './routes/for-families'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as MyDayRouteImport } from './routes/my-day'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundRouteImport } from './routes/refund'
@@ -71,6 +72,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MyDayRoute = MyDayRouteImport.update({
+  id: '/my-day',
+  path: '/my-day',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
   '/login': typeof LoginRoute
+  '/my-day': typeof MyDayRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
   '/login': typeof LoginRoute
+  '/my-day': typeof MyDayRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/how-it-works': typeof HowItWorksRoute
   '/legal': typeof LegalRoute
   '/login': typeof LoginRoute
+  '/my-day': typeof MyDayRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/legal'
     | '/login'
+    | '/my-day'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/legal'
     | '/login'
+    | '/my-day'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/how-it-works'
     | '/legal'
     | '/login'
+    | '/my-day'
     | '/pricing'
     | '/privacy'
     | '/refund'
@@ -237,6 +249,7 @@ export interface RootRouteChildren {
   HowItWorksRoute: typeof HowItWorksRoute
   LegalRoute: typeof LegalRoute
   LoginRoute: typeof LoginRoute
+  MyDayRoute: typeof MyDayRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundRoute: typeof RefundRoute
@@ -309,6 +322,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-day': {
+      id: '/my-day'
+      path: '/my-day'
+      fullPath: '/my-day'
+      preLoaderRoute: typeof MyDayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -391,6 +411,7 @@ const rootRouteChildren: RootRouteChildren = {
   HowItWorksRoute: HowItWorksRoute,
   LegalRoute: LegalRoute,
   LoginRoute: LoginRoute,
+  MyDayRoute: MyDayRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   RefundRoute: RefundRoute,

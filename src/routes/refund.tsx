@@ -1,14 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalPage, RefundContent } from "@/components/dailypeers/legal";
+import { LegalPage } from "@/components/dailypeers/legal";
+import { RefundContent } from "@/components/dailypeers/policy-content";
 import { pageMeta } from "@/lib/dailypeers";
 export const Route = createFileRoute("/refund")({
-  head: () => pageMeta("Refund Policy", "Current DailyPeers payment availability and the planned 14-day trial, cancellation and refund policy."),
-  component: Page,
+  head: () => pageMeta("Refund Policy", "14-day free trial, cancellation, statutory withdrawal rights and 14-day first-payment refunds through Paddle."),
+  component: () => <LegalPage eyebrow="Clear and fair" title="Refund Policy" description="14-day free trial, cancellation, statutory withdrawal rights and 14-day first-payment refunds through Paddle."><RefundContent /></LegalPage>,
 });
-function Page() {
-  return (
-    <LegalPage eyebrow="Clear and fair" title="Refund Policy" description="Current availability and the cancellation and refund terms planned for launch.">
-      <RefundContent />
-    </LegalPage>
-  );
-}

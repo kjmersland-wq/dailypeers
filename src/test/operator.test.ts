@@ -21,7 +21,7 @@ describe("public operator details", () => {
     expect(operator.registrationNumber).toBe(
       "[ORGANISATION / COMPANY REGISTRATION NUMBER, if applicable]",
     );
-    expect(operator.vatNumber).toBe("[VAT NUMBER, if registered]");
+    expect(operator.vatNumber).toBe("[VAT NUMBER, if registered; otherwise omit this line]");
   });
 
   it("prints the address on four lines, name first and country last", () => {

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { refundWindowDays, trialDays } from "@/lib/dailypeers";
+
+import { useLanguage } from "./language";
 import { Check } from "lucide-react";
 import { Site, Intro } from "@/components/dailypeers/site";
 import { Button } from "@/components/ui/button";
@@ -21,12 +21,14 @@ export function LegalPage({
   description: string;
   children: ReactNode;
 }) {
+  const { t } = useLanguage();
+  const titles: Record<string, string> = { "Terms of Service": "Bruksvilkår", "Privacy Policy": "Personvernerklæring", "Refund Policy": "Angrerett, oppsigelse og refusjon", "Legal / Impressum": "Juridisk informasjon / Impressum" };
   return (
     <Site>
-      <Intro eyebrow={eyebrow} title={title} description={description} />
+      <Intro eyebrow={t(eyebrow, "Tydelig og enkelt")} title={t(title, titles[title] ?? title)} description={t(description, "Les om rettighetene dine, tjenesten og hvordan du får hjelp.")} />
       <section className="section">
         <div className="container legal-body">
-          <p className="legal-updated">Last updated: {legalUpdated}</p>
+          <p className="legal-updated">{t("Last updated", "Sist oppdatert")}: {t(legalUpdated, "4. desember 2026")}</p>
           {children}
         </div>
       </section>
@@ -35,29 +37,8 @@ export function LegalPage({
 }
 
 
-export function RefundContent() {
-  return (
-    <>
-      <h2>Current availability</h2>
-      <p>DailyPeers offers free early access to its digital tools. No payments are collected and no paid subscription or trial is activated through this website. The following policy describes the intended terms when paid subscriptions become available.</p>
-      <h2>{trialDays}-day free trial at launch</h2>
-      <p>First-time subscribers will receive a {trialDays}-day free trial. Cancel before the trial ends and you will not be charged. Creating an account today does not start the trial. The first charge date and total price will be shown before you subscribe.</p>
-      <h2>Cancellation and renewal</h2>
-      <p>Planned subscriptions renew automatically each month or year until cancelled. You may cancel at any time to stop the next renewal and keep access until the end of the paid period. Cancellation does not itself request a refund.</p>
-      <p>At launch, cancellation instructions will be provided in your billing confirmation and account. You can also request cancellation through our <Link to="/contact">contact form</Link>. No billing portal is active today.</p>
-      <h2>{refundWindowDays}-day refund policy</h2>
-      <p>You may request a full refund within {refundWindowDays} days of a subscription payment, including the first charge after a trial and monthly or yearly renewals. After that period, requests are reviewed individually. Your mandatory consumer rights always apply.</p>
-      <h2>How to request a refund</h2>
-      <p>Use the <Link to="/contact">contact form</Link> with the email address used for the purchase and, if available, the order reference. Do not send card details. Our public support address is <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>; the contact form is currently the reliable way to reach us.</p>
-      <p>Once payments are available, approved refunds will be returned to the original payment method through the provider identified on your receipt. Processing time will depend on the provider and your bank. We do not claim to have an approved payment provider today.</p>
-      <h2>Questions?</h2>
-      <p>We read every contact-form message personally and reply to the address you provide.</p>
-    </>
-  );
-}
-
-
 export function ContactForm() {
+  const { t } = useLanguage();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const send = useServerFn(sendContactMessage);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -65,8 +46,8 @@ export function ContactForm() {
     return (
       <div className="contact-success" role="status">
         <Check />
-        <h2>Thank you — your message has arrived.</h2>
-        <p>We read every message personally and will reply to the email address you gave us.</p>
+        <h2>{t("Thank you — your message has arrived.", "Takk – meldingen din har kommet frem.")}</h2>
+        <p>{t("We read every message personally and will reply to the email address you gave us.", "Vi leser alle meldinger personlig og svarer til e-postadressen du oppga.")}</p>
       </div>
     );
   return (
@@ -78,7 +59,7 @@ export function ContactForm() {
         const form = new FormData(e.currentTarget);
         const parsed = contactSchema.safeParse(Object.fromEntries(form));
         if (!parsed.success) {
-          setErrors(Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), i.message])));
+          setErrors(Object.fromEntries(parsed.error.issues.map((i) => [String(i.path[0]), t(i.message, i.path[0] === "name" ? "Skriv inn navnet ditt (maks 100 tegn)." : i.path[0] === "email" ? "Skriv inn en gyldig e-postadresse." : "Skriv en melding (maks 1000 tegn).")])));
           return;
         }
         setErrors({});
@@ -93,22 +74,24 @@ export function ContactForm() {
     >
       {(["name", "email"] as const).map((f) => (
         <div className="field" key={f}>
-          <label htmlFor={f}>{f === "name" ? "Your name" : "Email address"}</label>
-          <input id={f} name={f} type={f === "email" ? "email" : "text"} autoComplete={f} maxLength={f === "name" ? 100 : 255} aria-invalid={!!errors[f]} aria-describedby={errors[f] ? `${f}-error` : undefined} />
+          <label htmlFor={f}>{f === "name" ? t("Your name", "Navnet ditt") : t("Email address", "E-postadresse")}</label>
+          <input id={f} name={f} type={f === "email" ? "email" : "text"} required autoComplete={f} maxLength={f === "name" ? 100 : 255} aria-invalid={!!errors[f]} aria-describedby={errors[f] ? `${f}-error` : undefined} />
           {errors[f] && <p className="field-error" id={`${f}-error`}>{errors[f]}</p>}
         </div>
       ))}
       <div className="field">
-        <label htmlFor="message">Your message</label>
-        <textarea id="message" name="message" rows={6} maxLength={1000} aria-invalid={!!errors["message"]} aria-describedby={errors["message"] ? "message-error" : undefined} />
+        <label htmlFor="message">{t("Your message", "Meldingen din")}</label>
+        <textarea id="message" name="message" required rows={6} maxLength={1000} aria-invalid={!!errors["message"]} aria-describedby={errors["message"] ? "message-error" : undefined} />
         {errors["message"] && <p className="field-error" id="message-error">{errors["message"]}</p>}
       </div>
       {status === "failed" && (
-        <p className="field-error" role="alert">Sorry, your message could not be sent. Please try again in a moment.</p>
+        <p className="field-error" role="alert">{t("Sorry, your message could not be sent. Please try again in a moment.", "Beklager, meldingen kunne ikke sendes. Prøv igjen om litt.")}</p>
       )}
       <Button type="submit" size="lg" disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send message"}
+        {status === "sending" ? t("Sending…", "Sender…") : t("Send message", "Send melding")}
       </Button>
     </form>
   );
 }
+
+export { RefundContent } from "./policy-content";

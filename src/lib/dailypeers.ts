@@ -2,14 +2,14 @@ export const plans = [
   {
     name: "Basis",
     monthly: 19,
-    description: "A little structure, every day.",
-    features: ["Daily planner", "Personal journal", "Activity library", "Daily routines", "Local backup and restore"],
+    description: "A familiar voice, every day.",
+    features: ["Automatic daily group call", "1–3 familiar local peers", "Your chosen call time", "No app needed", "Family setup and dashboard"],
   },
   {
     name: "Plus",
     monthly: 29,
     description: "More ways to stay connected.",
-    features: ["Everything in Basis", "Family sharing (planned)", "Multi-device sync (planned)", "Shared planning (planned)"],
+    features: ["Everything in Basis", "Optional wellbeing check-ins with consent", "Activity and outing ideas", "Suggestions only — no bookings"],
   },
 ];
 export const trialDays = 14;

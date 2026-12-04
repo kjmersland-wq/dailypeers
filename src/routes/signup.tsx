@@ -2,17 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Account } from "@/components/dailypeers/account";
 import { pageMeta } from "@/lib/dailypeers";
 export const Route = createFileRoute("/signup")({
-  validateSearch: (s: Record<string, unknown>): { redirect?: string | undefined } => ({
+  validateSearch: (s: Record<string, unknown>): { redirect?: string | undefined; plan?: "basis" | "plus"; period?: "monthly" | "yearly"; currency?: "EUR" | "USD" } => ({
     redirect: typeof s["redirect"] === "string" ? s["redirect"] : undefined,
+    plan: s["plan"] === "plus" ? "plus" : "basis",
+    period: s["period"] === "yearly" ? "yearly" : "monthly",
+    currency: s["currency"] === "USD" ? "USD" : "EUR",
   }),
   head: () =>
     pageMeta(
       "Get started",
-      "Create a free DailyPeers account. No subscription, trial or payment is activated, and your device-local notes are not synced.",
+      "Choose Basis or Plus and create a DailyPeers account with clear trial and renewal terms and required policy acceptance. Paddle checkout awaits activation.",
     ),
   component: Page,
 });
 function Page() {
-  const { redirect } = Route.useSearch();
-  return <Account signup redirect={redirect} />;
+  const { redirect, plan, period, currency } = Route.useSearch();
+  return <Account signup redirect={redirect} initialPlan={plan ?? "basis"} initialPeriod={period ?? "monthly"} initialCurrency={currency ?? "EUR"} />;
 }

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Companion } from "@/components/dailypeers/companion";
+import { MarketingPage } from "@/components/dailypeers/marketing";
 import { pageMeta } from "@/lib/dailypeers";
 export const Route = createFileRoute("/")({
-  head: () => pageMeta("Daily planner and personal journal", "DailyPeers is a simple digital companion for older adults: plan your day, keep memories, find activity ideas and save routines. Free early access."),
-  component: Companion,
+  head: () => pageMeta("DailyPeers — Daily phone companionship", "Familiar local peers and an automatic daily phone call for older adults. No app needed. Family can help with setup and payment."),
+  component: () => <MarketingPage kind="home" />,
 });

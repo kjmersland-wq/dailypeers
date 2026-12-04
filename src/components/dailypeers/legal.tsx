@@ -1,9 +1,10 @@
 import { useState, type ReactNode } from "react";
-import { z } from "zod";
 import { Check } from "lucide-react";
 import { Site, Intro } from "@/components/dailypeers/site";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { useServerFn } from "@tanstack/react-start";
+import { contactSchema } from "@/lib/contact";
+import { sendContactMessage } from "@/lib/contact.functions";
 
 export const legalUpdated = "3 December 2026";
 
@@ -31,14 +32,10 @@ export function LegalPage({
   );
 }
 
-const contactSchema = z.object({
-  name: z.string().trim().min(1, "Please tell us your name").max(100, "Please keep your name under 100 characters"),
-  email: z.string().trim().email("Please enter a valid email address").max(255),
-  message: z.string().trim().min(1, "Please write a short message").max(2000, "Please keep your message under 2000 characters"),
-});
 
 export function ContactForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const send = useServerFn(sendContactMessage);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   if (status === "sent")
     return (
@@ -62,8 +59,12 @@ export function ContactForm() {
         }
         setErrors({});
         setStatus("sending");
-        const { error } = await supabase.from("contact_submissions").insert(parsed.data);
-        setStatus(error ? "failed" : "sent");
+        try {
+          const res = await send({ data: parsed.data });
+          setStatus(res.ok ? "sent" : "failed");
+        } catch {
+          setStatus("failed");
+        }
       }}
     >
       {(["name", "email"] as const).map((f) => (
@@ -75,7 +76,7 @@ export function ContactForm() {
       ))}
       <div className="field">
         <label htmlFor="message">Your message</label>
-        <textarea id="message" name="message" rows={6} maxLength={2000} aria-invalid={!!errors["message"]} aria-describedby={errors["message"] ? "message-error" : undefined} />
+        <textarea id="message" name="message" rows={6} maxLength={1000} aria-invalid={!!errors["message"]} aria-describedby={errors["message"] ? "message-error" : undefined} />
         {errors["message"] && <p className="field-error" id="message-error">{errors["message"]}</p>}
       </div>
       {status === "failed" && (

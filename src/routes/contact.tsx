@@ -14,7 +14,7 @@ function Page() {
         <div className="container">
           <p className="mb-8">
             Prefer email? Write to customer support at{" "}
-            <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a>.
+            <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>.
           </p>
           <ContactForm />
         </div>

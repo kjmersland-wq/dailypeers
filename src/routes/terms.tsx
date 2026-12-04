@@ -36,7 +36,7 @@ function Page() {
       <h2>6. Liability</h2>
       <p>We work hard to keep calls reliable, but we cannot guarantee that every call will connect, for example due to network issues. Peers are fellow members, not our employees, and we are not responsible for what they say or do. To the extent permitted by law, our total liability is limited to the amount you paid in the 12 months before the claim. Nothing in these terms limits rights you have as a consumer under applicable law.</p>
       <h2>7. Changes and governing law</h2>
-      <p>We may update these terms and will give notice of important changes. These terms are governed by the laws of Poland, without affecting mandatory consumer protections in your country. Questions? Please use our <Link to="/contact">contact form</Link> or email <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a>.</p>
+      <p>We may update these terms and will give notice of important changes. These terms are governed by the laws of Poland, without affecting mandatory consumer protections in your country. Questions? Please use our <Link to="/contact">contact form</Link> or email <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>.</p>
     </LegalPage>
   );
 }

@@ -13,7 +13,7 @@ function Page() {
       <h2>14-day refund</h2>
       <p>If you are not happy, you can request a full refund within 14 days of any purchase — including the first payment after a free trial and yearly renewals. No questions asked.</p>
       <h2>How to request a refund</h2>
-      <p>Payments are processed by Polar (Polar Software, Inc.), our merchant of record. To request a refund, email <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a> or write to us through our <Link to="/contact">contact form</Link> and we will arrange it for you. Refunds are returned to the original payment method, usually within 5–10 business days.</p>
+      <p>Payments are processed by Polar (Polar Software, Inc.), our merchant of record. To request a refund, email <a href="mailto:support@dailypeers.com">support@dailypeers.com</a> or write to us through our <Link to="/contact">contact form</Link> and we will arrange it for you. Refunds are returned to the original payment method, usually within 5–10 business days.</p>
       <h2>After 14 days</h2>
       <p>After 14 days, payments are generally not refundable, but you can still cancel to stop future renewals. Where the law gives you additional rights, those always apply.</p>
     </LegalPage>

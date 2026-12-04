@@ -364,7 +364,7 @@ function SubscriptionPanel() {
       ) : (
         <p className="text-muted-foreground text-sm mt-3">
           Need help with your subscription? Email{" "}
-          <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a>.
+          <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>.
         </p>
       )}
       <Button variant="link" asChild>

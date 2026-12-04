@@ -28,7 +28,7 @@ function Page() {
         You can cancel your subscription at any time: sign in, open your dashboard and choose
         “Manage subscription” to open Polar’s customer portal. You can also cancel through the link in your Polar receipt email, or
         simply ask us through the <Link to="/contact">contact form</Link> or by email at{" "}
-        <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a>. Cancellation stops the next
+        <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>. Cancellation stops the next
         renewal, and you keep access until the end of the current paid period.
       </p>
       <h2>Refunds</h2>
@@ -39,7 +39,7 @@ function Page() {
       </p>
       <h2>How to request a refund</h2>
       <p>
-        Email us at <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a> or use the{" "}
+        Email us at <a href="mailto:support@dailypeers.com">support@dailypeers.com</a> or use the{" "}
         <Link to="/contact">contact form</Link>, with the email address you subscribed with. Payments
         are handled by Polar (Polar Software, Inc.), our Merchant of Record, so approved refunds are
         issued by Polar to your original payment method, usually within 5–10 business days. You can

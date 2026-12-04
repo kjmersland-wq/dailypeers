@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { polarPortalUrl } from "@/lib/polar";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -55,8 +54,8 @@ export function Account({ signup = false, redirect }: { signup?: boolean; redire
         <h1>{signup ? "A good day starts here." : "Welcome back."}</h1>
         <p className="text-muted-foreground">
           {signup
-            ? "Create your account, then choose a plan with 14 days free."
-            : "A little connection is waiting for you."}
+            ? "Create a free account. Daily tools are available without an account; your device-local notes are not synced."
+            : "Sign in to explore your DailyPeers account and sample dashboard."}
         </p>
         <Button type="button" variant="outline" size="lg" className="w-full mt-6" onClick={google}>
           Continue with Google
@@ -147,7 +146,10 @@ export function Account({ signup = false, redirect }: { signup?: boolean; redire
           )}
         </p>
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Older adults don’t need an account to answer a call.
+          Creating an account does not start a trial, activate calls or sync your local journal. By creating an account, you agree to our terms.
+        </p>
+        <p className="auth-links">
+          <Link to="/terms">Terms of Service</Link> · <Link to="/privacy">Privacy Policy</Link>
         </p>
       </div>
     </Site>
@@ -175,12 +177,12 @@ export function Dashboard() {
             <Button variant="outline" onClick={() => setFamily(!family)}>
               <UserPlus /> Add family member
             </Button>
+            <Button asChild><Link to="/">My daily tools <ArrowRight /></Link></Button>
             <SignOutButton />
           </div>
         </div>
         <div className="preview-notice">
-          Your subscription below is real. The peers, call time and activities are still examples · All people and activities are examples. Changes last only while this
-          page is open. No calls or invitations are sent.
+          Your account is real; the circle, schedule, check-ins and activities below are examples. Changes last only while this page is open. No calls, invitations, trials or subscriptions are activated.
         </div>
         {family && (
           <form
@@ -350,27 +352,16 @@ function SignOutButton() {
 function SubscriptionPanel() {
   return (
     <section className="dashboard-panel">
-      <h2>Your subscription</h2>
+      <h2>Subscriptions at launch</h2>
       <p className="text-muted-foreground text-sm">
-        Your subscription, 14-day free trial and billing are handled securely by Polar.sh, our
-        Merchant of Record. Change plan, update your card or cancel anytime in Polar’s customer portal.
+        No subscription or trial is active through this site. Basis and Plus are planned subscriptions;
+        payments will be available only when the digital plans are ready and a payment provider has approved the product. Peer phone calls are not included in these plans.
       </p>
-      {polarPortalUrl ? (
-        <Button variant="outline" className="mt-4" asChild>
-          <a href={polarPortalUrl} target="_blank" rel="noreferrer">
-            Manage subscription <ArrowRight />
-          </a>
-        </Button>
-      ) : (
-        <p className="text-muted-foreground text-sm mt-3">
-          Need help with your subscription? Email{" "}
-          <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>.
-        </p>
-      )}
+      <p className="text-muted-foreground text-sm mt-3">
+        Questions? Use our <Link to="/contact" className="underline">contact form</Link>.
+      </p>
       <Button variant="link" asChild>
-        <Link to="/pricing">
-          See the plans <ArrowRight />
-        </Link>
+        <Link to="/pricing">See planned subscriptions <ArrowRight /></Link>
       </Button>
     </section>
   );

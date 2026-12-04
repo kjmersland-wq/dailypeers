@@ -8,7 +8,7 @@ export const Route = createFileRoute("/signup")({
   head: () =>
     pageMeta(
       "Get started",
-      "Create your DailyPeers account and start a 14-day free trial.",
+      "Create a free DailyPeers account. No subscription, trial or payment is activated, and your device-local notes are not synced.",
     ),
   component: Page,
 });

@@ -13,9 +13,10 @@ function Page() {
       <section className="section">
         <div className="container">
           <p className="mb-8">
-            Prefer email? Write to customer support at{" "}
+            Customer support:{" "}
             <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>.
           </p>
+          <p className="mb-8 text-muted-foreground">Please use the form below to reach Kjell Mersland, the DailyPeers operator in Gabin, Poland. This is currently our reliable support channel. We reply to the email address you provide. Never include passwords or payment-card details.</p>
           <ContactForm />
         </div>
       </section>

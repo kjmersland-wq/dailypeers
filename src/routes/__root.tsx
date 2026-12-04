@@ -86,12 +86,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Daily phone conversations with familiar local peers. No app to learn, just answer the phone.",
+          "A simple digital companion for older adults: daily planning, personal memories, routines and activity ideas.",
       },
       { property: "og:title", content: "DailyPeers — A little connection, every day" },
       {
         property: "og:description",
-        content: "Real human connection through simple, automatic daily phone calls.",
+        content: "A little structure for your day, with personal notes and gentle everyday inspiration.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -11,9 +11,11 @@ function Page() {
       <h2>Operator</h2>
       <p>Kjell Mersland<br />Gabin, Poland</p>
       <h2>Service</h2>
-      <p>DailyPeers (dailypeers.com) — a subscription service for daily phone conversations with local peers. Payments, subscriptions and VAT are handled by Polar (Polar Software, Inc.), our merchant of record.</p>
+      <p>DailyPeers (dailypeers.com) offers a working digital daily planner, journal, activity library, routines and local backup tools for older adults. The digital tools are free during early access. Paid subscriptions, family sharing and account sync are not active. Automatic peer phone conversations are a separate future concept, not included in the digital subscription plans.</p>
+      <h2>Payment status</h2>
+      <p>No payment provider or Merchant of Record is active on this website. Any future provider will be identified before purchases become available. Nothing on this site implies payment-provider approval.</p>
       <h2>Contact</h2>
-      <p>Please get in touch through our <Link to="/contact">contact form</Link>. You can also email customer support at <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>. Every message is read and answered personally.</p>
+      <p>Please get in touch through our <Link to="/contact">contact form</Link>. Our public support address is <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>. The contact form is currently the reliable way to reach the operator; messages are read and answered personally.</p>
       <h2>More information</h2>
       <p><Link to="/privacy">Privacy Policy</Link> · <Link to="/terms">Terms of Service</Link> · <Link to="/refund">Refund Policy</Link></p>
     </LegalPage>

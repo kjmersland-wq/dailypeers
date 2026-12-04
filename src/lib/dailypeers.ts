@@ -2,32 +2,20 @@ export const plans = [
   {
     name: "Basis",
     monthly: 19,
-    description: "A familiar voice, every day.",
-    features: [
-      "1–3 fixed local peers",
-      "Automatic daily phone calls",
-      "Your preferred call time",
-      "Peer profiles and pictures",
-      "Family payment option",
-    ],
+    description: "A little structure, every day.",
+    features: ["Daily planner", "Personal journal", "Activity library", "Daily routines", "Local backup and restore"],
   },
   {
     name: "Plus",
     monthly: 29,
-    description: "More ways to feel connected.",
-    features: [
-      "Everything in Basis",
-      "Gentle wellbeing check-ins",
-      "Shared activity suggestions",
-      "Local events and outings",
-      "Walking guides",
-      "Add family members",
-    ],
+    description: "More ways to stay connected.",
+    features: ["Everything in Basis", "Family sharing (planned)", "Multi-device sync (planned)", "Shared planning (planned)"],
   },
 ];
 export const trialDays = 14;
+export const refundWindowDays = 14;
 export const annualPrice = (monthly: number) => monthly * 10;
-export const pageMeta = (title: string, description: string) => ({
+export const pageMeta = (title: string, description: string, imageUrl?: string) => ({
   meta: [
     { title: `${title} | DailyPeers` },
     { name: "description", content: description },
@@ -35,6 +23,12 @@ export const pageMeta = (title: string, description: string) => ({
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
+    ...(imageUrl?.startsWith("https://")
+      ? [
+          { property: "og:image", content: imageUrl },
+          { name: "twitter:image", content: imageUrl },
+        ]
+      : []),
   ],
 });
 export type Currency = "EUR" | "USD";

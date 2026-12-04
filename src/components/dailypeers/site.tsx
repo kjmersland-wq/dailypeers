@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { polarCheckoutUrl } from "@/lib/polar";
 import {
   ArrowRight,
   Heart,
@@ -10,19 +9,15 @@ import {
   X,
   Check,
   ShieldCheck,
-  Clock,
   Leaf,
   CalendarDays,
   Footprints,
-  Brain,
   Smile,
   UserPlus,
-  Quote,
-  Play,
   Contrast,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { plans, annualPrice, priceIdFor, type Currency } from "@/lib/dailypeers";
+import { plans, annualPrice } from "@/lib/dailypeers";
 import phoneAsset from "@/assets/phone.asset.json";
 import walkAsset from "@/assets/walk.asset.json";
 export const images = { phone: phoneAsset.url, walk: walkAsset.url };
@@ -68,7 +63,7 @@ export function Site({ children }: { children: ReactNode }) {
             </Button>
             <Button asChild>
               <Link to="/signup">
-                Get started <ArrowRight />
+                Create account <ArrowRight />
               </Link>
             </Button>
             <Button
@@ -84,7 +79,17 @@ export function Site({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <main>{children}</main>
+      <main>
+        <div className="border-b border-border bg-secondary text-secondary-foreground">
+          <div className="container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 text-sm">
+            <p><strong>Free early access</strong> · Digital tools are available. Paid subscriptions and peer calling are not active.</p>
+            <Button variant="link" size="sm" asChild>
+              <Link to="/how-it-works">What’s available <ArrowRight /></Link>
+            </Button>
+          </div>
+        </div>
+        {children}
+      </main>
       <Footer contrast={contrast} onContrast={() => setContrast(!contrast)} />
     </div>
   );
@@ -121,8 +126,10 @@ function Footer({ contrast, onContrast }: { contrast: boolean; onContrast: () =>
           <div>
             <h3>Your DailyPeers</h3>
             <div className="footer-links">
+              <Link to="/">My day</Link>
               <Link to="/login">Log in</Link>
-              <Link to="/dashboard">Your dashboard</Link>
+              <Link to="/dashboard">Family dashboard preview</Link>
+              <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>
               <span>English · International</span>
             </div>
           </div>
@@ -137,14 +144,14 @@ function Footer({ contrast, onContrast }: { contrast: boolean; onContrast: () =>
         <div className="footer-bottom">
           <span>© 2026 DailyPeers. A little connection, every day.</span>
           <span className="flex items-center gap-2">
-            <ShieldCheck size={13} /> Payments securely processed by Polar.sh (Merchant of Record)
+            <ShieldCheck size={13} /> Free early access · No payments collected
           </span>
           <Button variant="ghost" size="sm" aria-pressed={contrast} onClick={onContrast}>
             <Contrast />
             {contrast ? "Standard contrast" : "Increase contrast"}
           </Button>
           <span className="flex items-center gap-2">
-            <Heart size={13} /> Built around people, not technology.
+            <Heart size={13} /> Simple digital tools. People first.
           </span>
         </div>
       </div>
@@ -193,35 +200,23 @@ export function Heading({
 export function CTA() {
   return (
     <section className="cta-band">
-      <h2>Your brighter day can start with a simple hello.</h2>
-      <p>Whether it’s for you or someone you love, we’d be delighted to help you take the first step.</p>
+      <h2>A little space for a brighter day.</h2>
+      <p>A daily plan, a thought to keep, something small to look forward to. All at your own pace.</p>
       <Button variant="secondary" size="lg" asChild>
-        <Link to="/signup">
-          Start your 14-day free trial <ArrowRight />
+        <Link to="/">
+          Open DailyPeers <ArrowRight />
         </Link>
       </Button>
       <div className="trial-note">
-        <ShieldCheck /> Simple subscriptions via Polar.sh. Cancel anytime.
+        <ShieldCheck /> Free early access. No account or payment required for the daily tools.
       </div>
     </section>
   );
 }
 const steps = [
-  {
-    icon: Users,
-    title: "Meet your people",
-    text: "We match you with 1–3 local peers who share your interests. Familiar faces, not a new stranger every day.",
-  },
-  {
-    icon: Phone,
-    title: "Answer the phone",
-    text: "Choose a time that suits you. We call you and your peers automatically. Just pick up and say hello.",
-  },
-  {
-    icon: Heart,
-    title: "Let friendship grow",
-    text: "A few minutes of conversation. A shared laugh. Maybe a walk together. Small moments that make a big difference.",
-  },
+  { icon: CalendarDays, title: "Make a little plan", text: "Choose your date and add the little things you would like to do. Tick them off at your own pace." },
+  { icon: Smile, title: "Find a little inspiration", text: "Explore gentle ideas for movement, connection, time at home and reflection. Add an idea to your day." },
+  { icon: Heart, title: "Keep a thought", text: "Write a memory or a few lines about your day. Your journal and routines stay in this browser, under your control." },
 ];
 export function Steps() {
   return (
@@ -266,18 +261,17 @@ export function FamilyBlock() {
           For the people you love
         </div>
         <h2 className="editorial-title">
-          You can’t always be there.
-          <br />A familiar voice can.
+          A little helping hand.
+          <br />Room for their own rhythm.
         </h2>
         <p>
-          Give your parent something to look forward to each day — a real conversation with someone
-          who understands their world.
+          Sit down together to make a small plan, find an activity or keep a favourite memory. Their choices and privacy come first.
         </p>
         <Checks
           items={[
-            "Set things up together, in a few simple steps",
-            "Pay for their subscription, with love",
-            "Stay connected without taking over",
+            "Explore the daily tools together",
+            "Choose activities that feel comfortable",
+            "No automatic sharing of personal notes",
           ]}
         />
         <Button variant="outline" asChild>
@@ -290,36 +284,12 @@ export function FamilyBlock() {
   );
 }
 const features = [
-  {
-    icon: Users,
-    title: "Familiar, local peers",
-    text: "A small circle of 1–3 people nearby. The same voices, so conversations can become friendships.",
-  },
-  {
-    icon: Phone,
-    title: "Calls that come to you",
-    text: "A short daily phone call at an agreed time. No downloads, passwords or technology to learn.",
-  },
-  {
-    icon: Smile,
-    title: "Gentle wellbeing check-ins",
-    text: "With Plus, make space to talk about sleep, mood and movement. Everyday encouragement, not medical monitoring.",
-  },
-  {
-    icon: Footprints,
-    title: "More little adventures",
-    text: "Easy walks, Tai Chi, healthy meals and brain training — suggestions for things you can enjoy together.",
-  },
-  {
-    icon: CalendarDays,
-    title: "Something to look forward to",
-    text: "With Plus, discover local events and outings, with simple details about where to go and what to expect.",
-  },
-  {
-    icon: UserPlus,
-    title: "Family, in the loop",
-    text: "Let a family member help with setup and payment. Plus brings family members into your circle.",
-  },
+  { icon: CalendarDays, title: "A day at your pace", text: "Add personal moments, choose a date and mark things complete. Your planner saves on this device." },
+  { icon: Heart, title: "A journal of your own", text: "Keep a memory or thought and revisit earlier entries. Notes are not automatically shared with anyone." },
+  { icon: Footprints, title: "A little inspiration", text: "A library of everyday activity ideas, from fresh air and favourite songs to a hello to someone you know." },
+  { icon: Smile, title: "Familiar routines", text: "Keep the small things you like to repeat and add them to a chosen day." },
+  { icon: ShieldCheck, title: "Your notes, your control", text: "Export or restore a local backup, or delete your notes. Current tools do not sync to your account." },
+  { icon: UserPlus, title: "Family tools, planned", text: "Family sharing and multi-device sync are future Plus features. They are not available in early access." },
 ];
 export function FeatureGrid() {
   return (
@@ -376,6 +346,7 @@ export function Pricing({ preview = false }: { preview?: boolean }) {
             {i === 1 && <span className="plan-label">A little more connection</span>}
             <h3>{plan.name}</h3>
             <p className="price-description">{plan.description}</p>
+            <p className="text-sm text-muted-foreground mt-2">Planned paid plan · Free early access today</p>
             <div className="price">
               {symbol}
               {annual ? annualPrice(plan.monthly) : plan.monthly}
@@ -388,27 +359,17 @@ export function Pricing({ preview = false }: { preview?: boolean }) {
             </p>
             <Checks items={plan.features} />
             <Button variant={i === 1 ? "default" : "outline"} className="w-full" asChild>
-              {(() => {
-                const url = polarCheckoutUrl(plan.name, annual, currency as Currency);
-                return url ? (
-                  <a href={url}>
-                    Start your free trial <ArrowRight />
-                  </a>
-                ) : (
-                  <Link to="/contact">
-                    Start your free trial <ArrowRight />
-                  </Link>
-                );
-              })()}
+              <Link to="/contact">
+                Ask about {plan.name} <ArrowRight />
+              </Link>
             </Button>
           </article>
         ))}
       </div>
       <p className="pricing-fineprint">
-        14 days to try it. No pressure. A family member can pay for you.
+        Planned terms: 14 days free for first-time subscribers, then automatic monthly or yearly renewal. Cancel before the trial ends to avoid a charge.
         <br />
-        Your free trial and subscription billing are handled securely by Polar.sh (Merchant of
-        Record). Cancel anytime.
+        Paid subscriptions are not available. The daily planner, journal, routines and activity library are free during early access. Plus sharing and sync are not yet available.
       </p>
       {preview && (
         <div className="section-link">
@@ -423,22 +384,20 @@ export function Pricing({ preview = false }: { preview?: boolean }) {
   );
 }
 const comparison: [string, boolean, boolean][] = [
-  ["1–3 fixed local peers", true, true],
-  ["Automatic daily phone calls", true, true],
-  ["Your preferred call time", true, true],
-  ["Peer profiles and pictures", true, true],
-  ["Family payment option", true, true],
-  ["Gentle wellbeing check-ins", false, true],
-  ["Shared activity suggestions", false, true],
-  ["Local events and outings", false, true],
-  ["Walking guides", false, true],
-  ["Add family members", false, true],
+  ["Daily planner", true, true],
+  ["Personal journal", true, true],
+  ["Activity library", true, true],
+  ["Daily routines", true, true],
+  ["Local backup and restore", true, true],
+  ["Family sharing (not yet available)", false, true],
+  ["Multi-device sync (not yet available)", false, true],
+  ["Shared planning (not yet available)", false, true],
 ];
 export function Comparison() {
   return (
     <div className="comparison">
       <table>
-        <caption className="sr-only">Compare Basis and Plus</caption>
+        <caption className="sr-only">Compare planned Basis and Plus digital subscriptions</caption>
         <thead>
           <tr>
             <th scope="col">Feature</th>
@@ -466,207 +425,16 @@ export function FAQ() {
   return (
     <div className="faq">
       {[
-        [
-          "Do I need a smartphone or an app?",
-          "No. DailyPeers is designed around ordinary phone calls. You only need a phone that can receive a call, and a little time to talk.",
-        ],
-        [
-          "Will I speak to the same people?",
-          "Yes. Your circle is made up of 1–3 fixed local peers, so you can get to know each other rather than start over every day.",
-        ],
-        [
-          "Can I set this up for my parent?",
-          "Absolutely. Families can help with setup, choose a subscription and pay on behalf of their parent. Always involve your parent and make sure they want to take part.",
-        ],
-        [
-          "How does the free trial work?",
-          "The planned subscription includes 14 days to try DailyPeers. This website is currently a preview: no payment is taken and no calls are activated.",
-        ],
-        [
-          "How does annual billing work?",
-          "Pay for ten months and enjoy twelve: Basis is €190 / $190 per year and Plus is €290 / $290 per year. Annual plans are billed once per year.",
-        ],
-        [
-          "Is DailyPeers a medical or emergency service?",
-          "No. DailyPeers is for companionship and gentle everyday encouragement. It is not a medical service, emergency response system or substitute for professional care.",
-        ],
+        ["What can I use today?", "The daily planner, journal, activity library, routines and local backup tools work now, free of charge. You can also create an account and contact support. No payment is required."],
+        ["Where are my notes saved?", "Your plans, journal and routines stay in this browser on this device. They are not synced to your account or shared with family. Export a backup to keep a separate copy; clearing browser data may remove your saved notes."],
+        ["Can my family see my journal?", "Not automatically. You decide what to share. Family sharing and account sync are future features, not available today."],
+        ["Can I subscribe or start a trial now?", "Not yet. Paid plans are proposed for launch. First-time subscribers are intended to receive 14 days free, with the total price and first billing date shown before purchase. No trial starts when you use the free tools or create an account."],
+        ["What are the planned annual prices?", "Basis is €190 / $190 yearly and Plus is €290 / $290 yearly: twelve months for the price of ten. At launch, paid plans will renew automatically unless cancelled. Applicable taxes will be shown before purchase."],
+        ["Does DailyPeers connect phone calls?", "Not today. The original idea of automatic conversations with local peers remains a separate future concept. It is not provided by these digital tools and is not included in the proposed Basis or Plus digital subscriptions."],
+        ["Is this medical advice or a care service?", "No. DailyPeers offers everyday planning, reflection and activity ideas. It does not provide medical advice, monitoring, therapy or emergency assistance. Choose activities that are safe for you and seek professional advice when needed."],
       ].map(([q, a]) => (
-        <details key={q}>
-          <summary>{q}</summary>
-          <p>{a}</p>
-        </details>
+        <details key={q}><summary>{q}</summary><p>{a}</p></details>
       ))}
     </div>
-  );
-}
-export function Home() {
-  return (
-    <Site>
-      <section className="hero">
-        <img
-          className="hero-image"
-          src={images.phone}
-          alt="A smiling silver-haired woman enjoying a phone conversation at home"
-          fetchPriority="high"
-        />
-        <div className="container hero-content">
-          <div className="eyebrow">
-            <Leaf />
-            Real people. Real conversations.
-          </div>
-          <h1>DailyPeers</h1>
-          <p className="hero-title">
-            A little connection.
-            <br />
-            <em>A brighter every day.</em>
-          </p>
-          <p className="hero-description">
-            Daily conversations with local peers.
-            <br />
-            The system calls you. All you do is answer.
-            <br />
-            Because no one should feel alone.
-          </p>
-          <div className="hero-buttons">
-            <Button size="lg" variant="hero" asChild>
-              <Link to="/signup">
-                Find your daily connection <ArrowRight />
-              </Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <Link to="/how-it-works">
-                <Play size={15} /> See how it works
-              </Link>
-            </Button>
-          </div>
-          <div className="trial-note">
-            <ShieldCheck />
-            14-day free trial <span>·</span> No app needed <span>·</span> Cancel anytime
-          </div>
-        </div>
-        <div className="call-note">
-          <div className="call-note-icon">
-            <Phone size={20} />
-          </div>
-          <div>
-            <strong>A familiar voice, right on time.</strong>
-            <span>A small call. A meaningful connection.</span>
-          </div>
-        </div>
-      </section>
-      <section className="benefit-strip" aria-label="DailyPeers benefits">
-        <div className="container benefit-inner">
-          {[
-            { icon: Users, text: "1–3 familiar local peers" },
-            { icon: Phone, text: "Automatic daily calls" },
-            { icon: Clock, text: "At a time that suits you" },
-            { icon: Heart, text: "No app. Just answer." },
-          ].map((b) => (
-            <div className="benefit-item" key={b.text}>
-              <b.icon strokeWidth={1.6} />
-              {b.text}
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="section section-soft">
-        <div className="container">
-          <Heading
-            eyebrow="Just between us"
-            title="Does any of this sound familiar?"
-            description="No right or wrong answers. Just a moment to think about what would make your days a little brighter."
-          />
-          <div className="quote-grid">
-            {[
-              "Do the days sometimes feel a little quieter than you’d like?",
-              "Would it be nice to share the small things — the weather, the news, a good memory?",
-              "What would it mean to know someone friendly will call, every day?",
-            ].map((q) => (
-              <div className="quote" key={q}>
-                <Smile size={22} />
-                <blockquote>{q}</blockquote>
-              </div>
-            ))}
-          </div>
-          <p className="pricing-fineprint">
-            If you nodded even once, you’re in good company. That’s exactly why we’re here.
-          </p>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <Heading
-            eyebrow="Simple by design"
-            title="Good company. Without the complications."
-            description="A familiar voice can change the whole day. We make finding one easy."
-          />
-          <Steps />
-          <div className="section-link">
-            <Button variant="link" asChild>
-              <Link to="/how-it-works">
-                A closer look at how it works <ArrowRight />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-      <section className="section section-soft">
-        <div className="container">
-          <FamilyBlock />
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <Heading
-            eyebrow="The little things that matter"
-            title="Connection that goes beyond hello."
-            description="Thoughtfully designed to make everyday life a little richer."
-          />
-          <FeatureGrid />
-        </div>
-      </section>
-      <section className="section section-sage">
-        <div className="container">
-          <Heading
-            eyebrow="Everyday possibilities"
-            title="The moments we’re here for."
-            description="A glimpse of what a little daily connection can mean. Illustrative stories, not customer testimonials."
-          />
-          <div className="quote-grid">
-            {[
-              {
-                quote: "“It’s lovely to have someone to tell the little things to.”",
-                name: "A conversation to look forward to",
-              },
-              {
-                quote: "“We started with a phone call. Now we have a favourite walking route.”",
-                name: "A friendship close to home",
-              },
-              {
-                quote: "“Knowing Mum has someone to talk to would mean the world.”",
-                name: "Peace of mind for a family",
-              },
-            ].map((q) => (
-              <div className="quote" key={q.name}>
-                <Quote size={22} />
-                <blockquote>{q.quote}</blockquote>
-                <p>{q.name}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <Heading
-            eyebrow="A small investment in belonging"
-            title="Simple plans. Meaningful connection."
-            description="Choose what feels right. Every plan starts with a 14-day free trial."
-          />
-          <Pricing preview />
-        </div>
-      </section>
-      <CTA />
-    </Site>
   );
 }

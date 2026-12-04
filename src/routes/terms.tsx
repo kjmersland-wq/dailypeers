@@ -1,42 +1,39 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/dailypeers/legal";
-import { pageMeta } from "@/lib/dailypeers";
+import { pageMeta, plans, annualPrice, trialDays } from "@/lib/dailypeers";
 export const Route = createFileRoute("/terms")({
-  head: () => pageMeta("Terms of Service", "The terms for using DailyPeers, including subscriptions, billing via Polar and cancellation."),
+  head: () => pageMeta("Terms of Service", "DailyPeers digital-tool terms, free early access, local data storage and planned subscription, renewal and refund terms."),
   component: Page,
 });
 function Page() {
   return (
-    <LegalPage eyebrow="The fine print, made clear" title="Terms of Service" description="These terms explain what you can expect from DailyPeers, and what we ask of you.">
-      <h2>1. The service</h2>
-      <p>DailyPeers is a subscription service operated by Kjell Mersland, Gabin, Poland. It connects older adults with 1–3 local peers for short, automatically scheduled daily phone conversations, with optional activities, events and family features depending on the plan.</p>
-      <p>DailyPeers is a social conversation service. It is <strong>not</strong> a medical service, health monitoring service or crisis line, and it does not replace professional help. Peers are not trained to give medical, psychological or emergency advice. In an emergency, always call your local emergency number (112 in the EU).</p>
-      <h2>2. Plans and prices</h2>
+    <LegalPage eyebrow="The fine print, made clear" title="Terms of Service" description="Terms for the digital tools available today and the paid plans proposed for the future.">
+      <h2>1. Operator and current availability</h2>
+      <p>DailyPeers is operated by Kjell Mersland, Gabin, Poland. The daily planner, journal, routines, activity library and local backup tools are working and free during early access. You may also create an account and contact support. No paid subscription, trial, peer matching or phone connection is activated through the site today.</p>
+      <p>Personal entries in the daily tools are stored in your browser on your device, not in your account. Export a backup to keep a separate copy. Clearing browser data may delete entries. The separate family dashboard still contains clearly marked examples; it does not send invitations, place calls or book events.</p>
+      <h2>2. The digital product and its limits</h2>
+      <p>DailyPeers is a digital everyday companion for older adults: personal planning, journaling, activity inspiration and routines. Planned Plus tools include family sharing, multi-device sync and shared planning. These Plus features are not yet available.</p>
+      <p>Automatic peer conversations are a separate future concept and are not part of the current digital tools or proposed Basis and Plus digital subscriptions. We do not sell paid conversation partners or paid community access through this product. DailyPeers is not a medical service, health-monitoring service, crisis line or substitute for professional care. In an emergency, contact your local emergency service (112 in the EU). We do not guarantee friendship or health outcomes. Activity suggestions are general inspiration, not professional advice.</p>
+      <h2>3. Planned digital subscriptions and prices</h2>
       <ul>
-        <li><strong>Basis:</strong> €19 / $19 per month, or €190 / $190 per year.</li>
-        <li><strong>Plus:</strong> €29 / $29 per month, or €290 / $290 per year.</li>
+        {plans.map((plan) => <li key={plan.name}><strong>{plan.name}:</strong> €{plan.monthly} / ${plan.monthly} per month, or €{annualPrice(plan.monthly)} / ${annualPrice(plan.monthly)} per year.</li>)}
       </ul>
-      <p>New subscriptions include a 14-day free trial. Applicable taxes may be added at checkout depending on your location.</p>
-      <h2>3. Payments via Polar (Merchant of Record)</h2>
-      <p>All payments, subscriptions, invoicing and international sales tax/VAT for DailyPeers are handled by Polar (Polar Software, Inc.), our Merchant of Record. When you subscribe, you buy from Polar, which processes your payment, issues your invoices and collects and pays the applicable taxes. Polar’s own terms also apply to your purchase.</p>
-      <p>Subscriptions renew automatically at the end of each monthly or yearly period until cancelled. A family member may purchase and manage a subscription on behalf of the person using the service, with that person’s agreement.</p>
-      <h2>4. Cancellation</h2>
-      <p>You can cancel at any time. Cancellation stops the next renewal; the service continues until the end of the period you have paid for. If you cancel during the free trial, you will not be charged. Refunds are described in our <Link to="/refund">Refund Policy</Link>.</p>
-      <h2>5. Acceptable use</h2>
-      <p>Every conversation should feel safe and kind. You agree not to:</p>
-      <ul>
-        <li>harass, threaten, insult, exploit or deceive other members;</li>
-        <li>send spam or make unwanted repeated contact;</li>
-        <li>behave inappropriately in calls, including sexual, abusive or discriminatory language;</li>
-        <li>ask peers for money, sell products or promote services;</li>
-        <li>share another member’s personal information without permission;</li>
-        <li>provide false information or use the service for any unlawful purpose.</li>
-      </ul>
-      <p>We may suspend or end accounts that break these rules, to protect our community.</p>
-      <h2>6. Liability</h2>
-      <p>We work hard to keep calls reliable, but we cannot guarantee that every call will connect, for example due to network issues. Peers are fellow members, not our employees, and we are not responsible for what they say or do. To the extent permitted by law, our total liability is limited to the amount you paid in the 12 months before the claim. Nothing in these terms limits rights you have as a consumer under applicable law.</p>
-      <h2>7. Changes and governing law</h2>
-      <p>We may update these terms and will give notice of important changes. These terms are governed by the laws of Poland, without affecting mandatory consumer protections in your country. Questions? Please use our <Link to="/contact">contact form</Link> or email <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>.</p>
+      <p>Annual prices cover twelve months for the price of ten. At launch, first-time subscribers are intended to receive a {trialDays}-day free trial. There will be one active subscription per account. Applicable taxes, the total charge, renewal interval and first billing date will be shown before purchase.</p>
+      <h2>4. Payment status and planned billing</h2>
+      <p>No payment provider or Merchant of Record is active for purchases through this website. Paddle is being considered, subject to its written acceptance of the actual service and seller eligibility. This website does not claim Paddle approval or affiliation.</p>
+      <p>Before paid subscriptions become available, we will identify the approved payment provider, any Merchant of Record and the applicable purchase terms. Do not send payment-card details through our contact form.</p>
+      <p>At launch, subscriptions are intended to renew automatically each month or year unless cancelled. A family member may purchase for another adult only with that person's agreement. Creating an account is not a purchase.</p>
+      <h2>5. Cancellation, refunds and plan changes at launch</h2>
+      <p>You may cancel at any time to stop the next renewal. Access continues until the paid period ends. Cancel before the free trial ends to avoid a charge. Refunds are described in our <Link to="/refund">Refund Policy</Link>.</p>
+      <p>Plan changes are intended to take effect immediately, with the prorated price difference charged or credited. The change and its cost must be shown before you confirm it.</p>
+      <h2>6. Kind and safe participation</h2>
+      <p>Participation must be voluntary. Do not harass, threaten, discriminate against or exploit others; solicit money; sell products during calls; send spam; share someone else's personal information without permission; or use false identities. Do not upload or share content you do not have the right to use. Current journal entries are local; no public posting or sharing feature is active.</p>
+      <p>We may restrict accounts that breach these rules. The digital tools are intended for adults. Future sharing will require the necessary permissions and safeguards before launch.</p>
+      <h2>7. Reliability and consumer rights</h2>
+      <p>Digital tools depend on your browser and device. Browser storage can be cleared or unavailable; please keep backups of important notes. We cannot guarantee uninterrupted availability or recover device-local entries that have been deleted. Nothing in these terms excludes or limits mandatory consumer rights or liability that cannot lawfully be excluded.</p>
+      <h2>8. Changes, governing law and contact</h2>
+      <p>These terms are governed by Polish law, without reducing mandatory protections in your country. Material changes will be communicated to account holders. Launch terms will be available before any purchase.</p>
+      <p>Use our <Link to="/contact">contact form</Link> for support, privacy questions or complaints. Our public support address is <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>; the form is currently the reliable way to reach us. Operator information is on our <Link to="/legal">Legal / Impressum</Link> page.</p>
     </LegalPage>
   );
 }

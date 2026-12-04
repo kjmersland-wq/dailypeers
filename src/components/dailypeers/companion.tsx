@@ -1,0 +1,250 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { BookOpen, CalendarDays, Check, Download, Flower2, Heart, Plus, Repeat2, Trash2, Upload } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Site } from "./site";
+import walkAsset from "@/assets/walk.asset.json";
+import { activityIdeas, emptyCompanion, emptyDay, localDateKey, restoreCompanion, toggleTask, type CompanionState, type DayPlan } from "@/lib/companion";
+
+const storageKey = "dp-companion-v1";
+type View = "today" | "activities" | "journal" | "routines";
+const views = [
+  { id: "today", label: "My day", icon: CalendarDays },
+  { id: "activities", label: "Activities", icon: Flower2 },
+  { id: "journal", label: "My journal", icon: BookOpen },
+  { id: "routines", label: "My routines", icon: Repeat2 },
+] as const;
+
+export function Companion() {
+  const [state, setState] = useState<CompanionState>(emptyCompanion);
+  const [date, setDate] = useState("");
+  const [ready, setReady] = useState(false);
+  const [view, setView] = useState<View>("today");
+  const [newTask, setNewTask] = useState("");
+  const [newRoutine, setNewRoutine] = useState("");
+  const [category, setCategory] = useState("All");
+  const [message, setMessage] = useState("");
+  const [storageError, setStorageError] = useState(false);
+  const backupInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setDate(localDateKey(new Date()));
+    try {
+      setState(restoreCompanion(localStorage.getItem(storageKey)));
+    } catch {
+      setStorageError(true);
+      setMessage("Your saved information could not be opened. Export any notes before closing this page.");
+    }
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready || storageError) return;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch {
+      setStorageError(true);
+      setMessage("This browser cannot save your notes. You can still export them before closing the page.");
+    }
+  }, [state, ready, storageError]);
+
+  const day = state.days[date] ?? emptyDay();
+  const completed = day.tasks.filter((task) => task.completed).length;
+  const updateDay = (update: (previous: DayPlan) => DayPlan) => {
+    if (!date) return;
+    setState((previous) => ({ ...previous, days: { ...previous.days, [date]: update(previous.days[date] ?? emptyDay()) } }));
+  };
+  const addTask = (title: string) => {
+    const clean = title.trim();
+    if (!clean || !ready) return;
+    const id = crypto.randomUUID();
+    updateDay((previous) => ({ ...previous, tasks: [...previous.tasks, { id, title: clean, completed: false }] }));
+    setMessage(`Added to your day: ${clean}.`);
+  };
+  const exportBackup = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `dailypeers-${date}.json`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+    setMessage("Your DailyPeers backup has been downloaded.");
+  };
+
+  return (
+    <Site>
+      <section className="relative overflow-hidden border-b border-border bg-secondary">
+        <img src={walkAsset.url} alt="Two older friends enjoying a walk in the park" className="absolute inset-0 h-full w-full object-cover object-center" />
+        <div className="relative bg-background/90 py-8 sm:py-10">
+          <div className="container">
+            <p className="eyebrow"><Heart size={18} /> A little space for you</p>
+            <h1 className="font-display text-4xl sm:text-5xl text-primary mt-2">DailyPeers</h1>
+            <p className="mt-3 text-xl">Your day, at your pace.</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="container py-8 sm:py-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 className="font-display text-2xl">A few little things to look forward to.</h2>
+            <p className="text-muted-foreground mt-2">Free early access · Your notes stay on this device.</p>
+          </div>
+          <label className="flex flex-wrap items-center gap-3">
+            <span className="font-medium">Your date</span>
+            <input type="date" aria-label="Your date" className="rounded-md border border-input bg-background px-3 py-2 min-h-11" value={date} disabled={!ready} onChange={(event) => { if (event.target.value) setDate(event.target.value); }} />
+          </label>
+        </div>
+
+        <div role="tablist" aria-label="DailyPeers tools" className="grid grid-cols-2 sm:flex gap-2 border-b border-border pb-4 mb-8">
+          {views.map((item) => (
+            <Button key={item.id} id={`tab-${item.id}`} role="tab" aria-selected={view === item.id} aria-controls="daily-content" variant={view === item.id ? "default" : "outline"} size="lg" onClick={() => { setView(item.id); setMessage(""); }}>
+              <item.icon /> {item.label}
+            </Button>
+          ))}
+        </div>
+
+        {!ready ? <p role="status">Opening your day…</p> : (
+          <div id="daily-content" role="tabpanel" aria-labelledby={`tab-${view}`}>
+            {view === "today" && (
+              <div className="grid gap-10 lg:grid-cols-2">
+                <section>
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 className="font-display text-2xl">My little moments</h3>
+                    <span className="text-muted-foreground">{completed} of {day.tasks.length} complete</span>
+                  </div>
+                  <form className="flex gap-2 mb-4" onSubmit={(event) => { event.preventDefault(); addTask(newTask); setNewTask(""); }}>
+                    <label className="sr-only" htmlFor="new-moment">A moment to add</label>
+                    <input id="new-moment" className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-3" placeholder="Something you'd like to do" value={newTask} onChange={(event) => setNewTask(event.target.value)} required maxLength={200} />
+                    <Button type="submit" size="icon" className="size-12 shrink-0" aria-label="Add moment" title="Add moment"><Plus /></Button>
+                  </form>
+                  {day.tasks.length === 0 && <p className="py-5 text-muted-foreground">A fresh page for your day.</p>}
+                  <ul>
+                    {day.tasks.map((task) => (
+                      <li key={task.id} className="flex items-center gap-3 border-b border-border py-3">
+                        <label className="flex flex-1 min-w-0 items-center gap-3 cursor-pointer min-h-11">
+                          <input type="checkbox" checked={task.completed} onChange={() => updateDay((previous) => toggleTask(previous, task.id))} className="size-6 shrink-0 accent-primary" />
+                          <span className={`break-words ${task.completed ? "line-through text-muted-foreground" : ""}`}>{task.title}</span>
+                        </label>
+                        <Button variant="ghost" size="icon" aria-label={`Remove ${task.title}`} title="Remove moment" onClick={() => updateDay((previous) => ({ ...previous, tasks: previous.tasks.filter((item) => item.id !== task.id) }))}><Trash2 /></Button>
+                      </li>
+                    ))}
+                  </ul>
+                  <Button variant="link" className="mt-4" onClick={() => setView("activities")}><Flower2 /> Find a little inspiration</Button>
+                </section>
+                <section>
+                  <h3 className="font-display text-2xl mb-4">A thought to keep</h3>
+                  <label className="sr-only" htmlFor="daily-note">Your journal for the selected date</label>
+                  <textarea id="daily-note" className="w-full min-h-48 rounded-md border border-input bg-background px-4 py-3 text-lg leading-relaxed" placeholder="Something you enjoyed, a memory, or a thought…" value={day.note} onChange={(event) => { const note = event.target.value; updateDay((previous) => ({ ...previous, note })); }} />
+                  <p className="text-sm text-muted-foreground mt-3">{storageError ? "Not saved — please export before closing." : "Saved on this device. Not shared or synced to your account."}</p>
+                </section>
+              </div>
+            )}
+
+            {view === "activities" && (
+              <section>
+                <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+                  <h3 className="font-display text-2xl">A little inspiration</h3>
+                  <label className="flex items-center gap-3">Category
+                    <select aria-label="Activity category" className="rounded-md border border-input bg-background px-3 py-2 min-h-11" value={category} onChange={(event) => setCategory(event.target.value)}>
+                      {["All", "Movement", "Connection", "At home", "Reflection"].map((value) => <option key={value}>{value}</option>)}
+                    </select>
+                  </label>
+                </div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {activityIdeas.filter((idea) => category === "All" || idea.category === category).map((idea) => (
+                    <article key={idea.id} className="border border-border rounded-md bg-card p-5 flex flex-col">
+                      <p className="text-sm text-muted-foreground">{idea.category} · {idea.minutes}</p>
+                      <h4 className="font-display text-xl mt-3">{idea.title}</h4>
+                      <p className="mt-3 mb-5 flex-1">{idea.description}</p>
+                      <Button variant="outline" onClick={() => addTask(idea.title)}><Plus /> Add to my day</Button>
+                    </article>
+                  ))}
+                </div>
+                <p className="text-muted-foreground mt-6">Everyday ideas, not medical advice. Choose only what feels safe and comfortable for you.</p>
+              </section>
+            )}
+
+            {view === "journal" && (
+              <section className="max-w-3xl">
+                <h3 className="font-display text-2xl mb-5">My journal</h3>
+                {Object.entries(state.days).filter(([, entry]) => entry.note.trim()).sort(([a], [b]) => b.localeCompare(a)).length === 0 && <p className="text-muted-foreground">Your memories will have a home here.</p>}
+                {Object.entries(state.days).filter(([, entry]) => entry.note.trim()).sort(([a], [b]) => b.localeCompare(a)).map(([entryDate, entry]) => (
+                  <article key={entryDate} className="border-b border-border py-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <h4 className="font-medium">{new Date(`${entryDate}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</h4>
+                      <Button variant="outline" size="sm" onClick={() => { setDate(entryDate); setView("today"); }}>Open this day</Button>
+                    </div>
+                    <p className="whitespace-pre-wrap break-words mt-4">{entry.note}</p>
+                  </article>
+                ))}
+              </section>
+            )}
+
+            {view === "routines" && (
+              <section className="max-w-3xl">
+                <h3 className="font-display text-2xl mb-5">The little things I like to repeat</h3>
+                <form className="flex gap-2 mb-4" onSubmit={(event) => {
+                  event.preventDefault();
+                  const routine = newRoutine.trim();
+                  if (!routine) return;
+                  setState((previous) => ({ ...previous, routines: [...new Set([...previous.routines, routine])] }));
+                  setNewRoutine("");
+                }}>
+                  <label htmlFor="new-routine" className="sr-only">New routine</label>
+                  <input id="new-routine" value={newRoutine} onChange={(event) => setNewRoutine(event.target.value)} className="min-w-0 flex-1 rounded-md border border-input bg-background px-3 py-3" placeholder="A favourite daily routine" maxLength={200} required />
+                  <Button type="submit" size="icon" className="size-12 shrink-0" aria-label="Add routine" title="Add routine"><Plus /></Button>
+                </form>
+                {state.routines.length === 0 && <p className="text-muted-foreground py-5">A little rhythm, chosen by you.</p>}
+                {state.routines.map((routine) => (
+                  <div key={routine} className="flex items-center justify-between gap-3 py-3 border-b border-border">
+                    <p className="break-words min-w-0">{routine}</p>
+                    <div className="flex gap-2 shrink-0">
+                      <Button variant="outline" size="icon" aria-label={`Add ${routine} to my day`} title="Add to my day" onClick={() => addTask(routine)}><Plus /></Button>
+                      <Button variant="ghost" size="icon" aria-label={`Remove routine ${routine}`} title="Remove routine" onClick={() => setState((previous) => ({ ...previous, routines: previous.routines.filter((item) => item !== routine) }))}><Trash2 /></Button>
+                    </div>
+                  </div>
+                ))}
+              </section>
+            )}
+          </div>
+        )}
+
+        <p role="status" className="text-primary min-h-7 mt-5">{message}</p>
+        <div className="border-t border-border mt-6 pt-5 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-muted-foreground"><Check className="inline size-4 mr-1" /> {storageError ? "Browser storage unavailable" : "Private to this browser"} · <Link to="/privacy" className="underline">Privacy</Link></p>
+          <div className="flex gap-2">
+            <Button variant="outline" size="icon" disabled={!ready} aria-label="Export my DailyPeers backup" title="Export backup" onClick={exportBackup}><Download /></Button>
+            <Button variant="outline" size="icon" disabled={!ready} aria-label="Import a DailyPeers backup" title="Import backup" onClick={() => backupInput.current?.click()}><Upload /></Button>
+            <Button variant="ghost" size="icon" disabled={!ready} aria-label="Delete all notes and routines from this device" title="Delete local notes" onClick={() => {
+              if (!window.confirm("Delete all DailyPeers notes, moments and routines on this device? Export a backup first if you want to keep them.")) return;
+              localStorage.removeItem(storageKey);
+              setStorageError(false);
+              setState(emptyCompanion());
+              setMessage("Your DailyPeers notes on this device have been deleted.");
+            }}><Trash2 /></Button>
+          </div>
+          <input type="file" accept="application/json,.json" className="hidden" ref={backupInput} onChange={async (event) => {
+            const input = event.currentTarget;
+            const file = input.files?.[0];
+            if (!file) return;
+            try {
+              const imported = restoreCompanion(await file.text());
+              if (Object.keys(state.days).length || state.routines.length) {
+                if (!window.confirm("Replace your current notes and routines with this backup?")) return;
+              }
+              setState(imported);
+              setStorageError(false);
+              setMessage("Your backup has been restored.");
+            } catch (error) {
+              setMessage(error instanceof Error ? error.message : "This backup could not be opened. Your current notes are unchanged.");
+            } finally {
+              input.value = "";
+            }
+          }} />
+        </div>
+      </div>
+    </Site>
+  );
+}

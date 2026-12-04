@@ -1,71 +1,33 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  Site,
-  Intro,
-  Steps,
-  Heading,
-  Checks,
-  CTA,
-  FAQ,
-  images,
-} from "@/components/dailypeers/site";
+import { Site, Intro, Steps, Heading, CTA, FAQ } from "@/components/dailypeers/site";
 import { pageMeta } from "@/lib/dailypeers";
 export const Route = createFileRoute("/how-it-works")({
-  head: () =>
-    pageMeta(
-      "How it works",
-      "Meet familiar local peers, choose a time, and simply answer the phone. Discover how DailyPeers makes daily companionship easy.",
-    ),
-  component: HowItWorks,
+  head: () => pageMeta("How the digital companion works", "What works today in DailyPeers, how your notes are saved and which subscription and family features are still planned."),
+  component: Page,
 });
-function HowItWorks() {
+function Page() {
   return (
     <Site>
-      <Intro
-        eyebrow="Simple by design"
-        title="Your only job? Say hello."
-        description="No apps to download. No new technology to master. Just real people, connected by an ordinary phone call."
-      />
-      <section className="section">
-        <div className="container">
-          <Steps />
-        </div>
-      </section>
-      <section className="section section-soft">
-        <div className="container editorial-grid">
-          <div className="editorial-copy">
-            <div className="eyebrow">A rhythm that feels right</div>
-            <h2 className="editorial-title">
-              Same people. Same time.
-              <br />
-              Something to look forward to.
-            </h2>
-            <p>
-              Tell us a little about yourself, your neighbourhood and what you enjoy. We help you
-              find a small circle of people with something in common.
-            </p>
-            <Checks
-              items={[
-                "Choose a daily time together",
-                "Receive an automatic call on your usual phone",
-                "Talk for a few minutes — with no pressure",
-                "Let conversations turn into shared walks and outings",
-              ]}
-            />
-          </div>
-          <img
-            src={images.phone}
-            className="editorial-image"
-            alt="An older woman enjoying an easy phone call at home"
-          />
-        </div>
-      </section>
-      <section className="section">
-        <div className="container">
-          <Heading eyebrow="A few things you might wonder" title="Simple answers." />
-          <FAQ />
-        </div>
-      </section>
+      <Intro eyebrow="Simple by design" title="Your day. Your own rhythm." description="A working digital companion for little plans, personal memories and everyday inspiration. Free to use during early access." />
+      <section className="section"><div className="container"><Steps /></div></section>
+      <section className="section section-soft"><div className="container">
+        <Heading eyebrow="Clear from the start" title="What is available today?" />
+        <div className="comparison"><table>
+          <caption className="sr-only">Current service availability</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Availability</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Daily plans and completed moments</th><td>Working · Saved in this browser</td></tr>
+            <tr><th scope="row">Journal, routines and activity library</th><td>Working · Free early access</td></tr>
+            <tr><th scope="row">Backup export, restore and deletion</th><td>Working · Your device, your control</td></tr>
+            <tr><th scope="row">Email / Google accounts and contact form</th><td>Available · Account does not sync your notes</td></tr>
+            <tr><th scope="row">Paid plans and free subscription trials</th><td>Not active · Subject to launch and provider approval</td></tr>
+            <tr><th scope="row">Family sharing and multi-device sync</th><td>Planned · Not available</td></tr>
+            <tr><th scope="row">Automatic peer matching and phone calls</th><td>Separate future concept · Not included in digital plans</td></tr>
+          </tbody>
+        </table></div>
+        <p className="mt-6 text-muted-foreground">The digital product offered here is a planner, journal and activity toolkit. It does not sell calls, paid conversation partners, medical services or access to a paid community. No live payment provider is active.</p>
+      </div></section>
+      <section className="section"><div className="container"><Heading eyebrow="A few things you might wonder" title="Simple answers." /><FAQ /></div></section>
       <CTA />
     </Site>
   );

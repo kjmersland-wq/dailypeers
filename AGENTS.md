@@ -35,9 +35,11 @@ use the editor.
 
 - Keep public content in individual TanStack routes and share the DailyPeers shell and content blocks through src/components/dailypeers; this gives each page independent metadata and a consistent accessible experience.
 - Keep subscription rules in src/lib/dailypeers.ts with concrete tests; this prevents pricing drift across previews and pricing pages.
-- Accounts are real (email + Google via Cloud auth); /dashboard and /checkout live under src/routes/_authenticated (client-side gate redirecting to /login?redirect=). Peers, call times and activities on the dashboard are still samples; only the subscription panel is real.
+- Accounts are real (email + Google via Cloud auth); /dashboard lives under src/routes/_authenticated (client-side gate redirecting to /login?redirect=). Peers, call times and activities are samples and no subscription is activated; this prevents the preview from implying live service delivery.
 - Price IDs are `<plan>_<monthly|yearly>_<eur|usd>` built by priceIdFor in src/lib/dailypeers.ts; first-time subscribers get the trialDays free trial; one active subscription per account.
 - Contact form submits through sendContactMessage (src/lib/contact.functions.ts): server inserts into public.contact_submissions, then emails the owner via the fixed-recipient contact-notification template with reply-to set to the visitor; keeps leads stored even if email fails.
-- Legal pages (privacy, terms, refund, legal, contact) share LegalPage in src/components/dailypeers/legal.tsx and name Polar (Polar Software, Inc.) as merchant of record; required for payment-provider approval.
-- Payments: Polar (polar.sh) Checkout Links as Merchant of Record; URLs come from VITE_POLAR_CHECKOUT_<PLAN>_<PERIOD>[_USD] and VITE_POLAR_CUSTOMER_PORTAL_URL via src/lib/polar.ts, so the owner can paste links without code changes. No webhook yet, so the dashboard does not show live subscription status.
+- Legal pages share LegalPage and both refund URLs render the same RefundContent; this prevents conflicting refund promises.
+- During provider review, show free early-access availability and planned digital subscription terms consistently; no public checkout or portal links and no approved merchant-of-record claims, because payment approval is not established and phone services are not included in the digital plans. Dormant Polar configuration is not used by the public interface.
 - App emails use the server-only managed send helper and React Email registry; keep /lovable/* self-authenticating and bypass app guards, with no email queues or email database tables, because delivery and suppression are managed by Lovable.
+
+- The index route renders the usable Companion; its browser-local plans, journal and routines use a validated backup format in src/lib/companion.ts. Keep browser storage access after hydration and disclose no account sync, because these tools must work honestly without implying Cloud persistence.

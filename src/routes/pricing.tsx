@@ -4,8 +4,8 @@ import { pageMeta } from "@/lib/dailypeers";
 export const Route = createFileRoute("/pricing")({
   head: () =>
     pageMeta(
-      "Simple subscription plans",
-      "DailyPeers Basis is €19 / $19 monthly and Plus is €29 / $29 monthly. Try 14 days free and get two months free with annual billing.",
+      "Planned digital subscription prices",
+      "Planned DailyPeers digital subscriptions: Basis €19 / $19 monthly and Plus €29 / $29 monthly. Current tools are free; no paid subscription or trial is active.",
     ),
   component: PricingPage,
 });
@@ -14,8 +14,8 @@ function PricingPage() {
     <Site>
       <Intro
         eyebrow="A small investment in belonging"
-        title="Simple plans. Meaningful connection."
-        description="For you, or someone you love. Start with a 14-day free trial and find the daily rhythm that feels right."
+        title="Free today. Clear plans for tomorrow."
+        description="Use the daily tools free during early access. These are proposed digital subscription prices, not an invitation to pay. Peer phone calls are not included."
       />
       <section className="section">
         <div className="container">
@@ -24,7 +24,7 @@ function PricingPage() {
       </section>
       <section className="section">
         <div className="container">
-          <Heading eyebrow="Side by side" title="Compare the plans." />
+          <Heading eyebrow="Side by side" title="Compare the planned digital plans." />
           <Comparison />
         </div>
       </section>

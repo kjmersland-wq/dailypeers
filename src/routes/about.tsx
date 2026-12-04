@@ -6,7 +6,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     pageMeta(
       "Our story and mission",
-      "DailyPeers exists to reduce loneliness and support everyday wellbeing through real human conversation. Technology is only the glue.",
+      "DailyPeers creates simple digital tools for older adults to plan their days, keep memories and make room for connection. Meet the purpose behind the product.",
     ),
   component: About,
 });
@@ -15,7 +15,7 @@ function About() {
     <Site>
       <Intro
         eyebrow="Why DailyPeers exists"
-        title="Everyone deserves a familiar voice."
+        title="Everyone deserves a little space to flourish."
         description="We believe a little human connection, every day, can make the world feel a little warmer."
       />
       <section className="section">
@@ -23,21 +23,19 @@ function About() {
           <div className="editorial-copy">
             <div className="eyebrow">People first. Always.</div>
             <h2 className="editorial-title">
-              Technology is the glue.
+              Simple tools.
               <br />
-              The conversation is the gift.
+              A more personal everyday life.
             </h2>
             <p>
               As life changes, our everyday circles can get smaller. Friends move away. Family lives
               further afield. Even a full day can feel quiet without someone to share it with.
             </p>
             <p>
-              DailyPeers is built on a simple idea: make it easier for older adults nearby to find
-              each other, and give them a small, familiar moment of connection each day.
+              DailyPeers began with an idea for conversations between local peers. Today, we are building a digital everyday companion: a little planning, a personal journal and gentle activity ideas. The tools work now; automatic peer calls remain a separate future concept, not part of the proposed digital subscriptions.
             </p>
             <p>
-              Not another app. Not endless scrolling. Just a phone ringing, a familiar voice, and a
-              genuine “How are you?”
+              No pressure to fill every hour. No race to complete a list. Just a small space to choose what matters to you, keep a thought and enjoy your own rhythm.
             </p>
           </div>
           <img
@@ -55,17 +53,17 @@ function About() {
               {
                 icon: Heart,
                 title: "Human connection",
-                text: "Real conversations with real people. Friendship, not a substitute for it.",
+                text: "Digital tools that make room for real life and connection, without pretending to replace friendship.",
               },
               {
                 icon: Phone,
                 title: "Radical simplicity",
-                text: "The best technology gets out of the way. Older adults only need to answer.",
+                text: "Readable controls, familiar choices and no account required for the daily tools.",
               },
               {
                 icon: Leaf,
                 title: "Everyday wellbeing",
-                text: "Small moments of belonging that encourage a more active, engaged life.",
+                text: "Everyday inspiration, not healthcare, monitoring or promises about health outcomes.",
               },
             ].map((v) => (
               <div className="step" key={v.title}>

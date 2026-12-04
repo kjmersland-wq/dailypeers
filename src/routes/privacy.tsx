@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/dailypeers/legal";
 import { pageMeta } from "@/lib/dailypeers";
+import { operatorLine } from "@/lib/operator";
 export const Route = createFileRoute("/privacy")({
   head: () => pageMeta("Privacy Policy", "How DailyPeers collects, uses and protects personal data, and your rights under the GDPR."),
   component: Page,
@@ -9,7 +10,7 @@ function Page() {
   return (
     <LegalPage eyebrow="Your privacy" title="Privacy Policy" description="We keep this simple and honest: what we collect, why we collect it, and the choices you have.">
       <h2>1. Who we are</h2>
-      <p>DailyPeers is operated by Kjell Mersland, Gabin, Poland (the “controller”). You can reach us at any time through our <Link to="/contact">contact form</Link>.</p>
+      <p>DailyPeers is operated by {operatorLine} (the “controller”). You can reach us at any time through our <Link to="/contact">contact form</Link>.</p>
       <h2>2. What we collect today</h2>
       <ul>
         <li><strong>Account details:</strong> your name and email address, and the information needed to authenticate your account. Google sign-in shares account information needed for sign-in if you choose it.</li>

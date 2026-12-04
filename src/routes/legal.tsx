@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/dailypeers/legal";
 import { pageMeta } from "@/lib/dailypeers";
+import { operator, operatorAddressLines } from "@/lib/operator";
 export const Route = createFileRoute("/legal")({
   head: () => pageMeta("Legal notice (Impressum)", "Legal information about the operator of DailyPeers."),
   component: Page,
@@ -9,7 +10,13 @@ function Page() {
   return (
     <LegalPage eyebrow="Legal notice" title="Legal / Impressum" description="Information about who operates DailyPeers.">
       <h2>Operator</h2>
-      <p>Kjell Mersland<br />Gabin, Poland</p>
+      <p>{operatorAddressLines.map((line) => <span key={line}>{line}<br /></span>)}</p>
+      <p>
+        Support phone: {operator.supportPhone}<br />
+        Company registration number: {operator.registrationNumber}<br />
+        VAT number: {operator.vatNumber}
+      </p>
+      <p>Bracketed fields are placeholders and will be replaced with the operator's official details before paid subscriptions become available.</p>
       <h2>Service</h2>
       <p>DailyPeers (dailypeers.com) offers a working digital daily planner, journal, activity library, routines and local backup tools for older adults. The digital tools are free during early access. Paid subscriptions, family sharing and account sync are not active. Automatic peer phone conversations are a separate future concept, not included in the digital subscription plans.</p>
       <h2>Payment status</h2>

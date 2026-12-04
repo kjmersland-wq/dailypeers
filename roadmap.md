@@ -11,7 +11,7 @@
 - [x] Make the public site, pricing, accounts and dashboard consistent with free early access.
 - [x] Align legal pages, cancellation and refund information without claiming provider approval.
 - [x] Verify public pages, plan selectors, account preview and mobile layouts (17 tests; browser flow including persistence, backups and a signed-in test account).
-- [ ] Complete the operator's public postal address (waiting on user).
+- [ ] Complete the operator's public postal address (waiting on user). Legal, Terms, Privacy and Contact now show the published name plus visible placeholders: [STREET ADDRESS], [POSTAL CODE], Gabin, Poland, and placeholder phone, company-registration and VAT fields on the legal page.
 - [ ] Obtain written Paddle eligibility approval, including its phone-services restriction and individual seller eligibility (waiting on Paddle).
 - [ ] Activate payments only after provider approval and operational paid digital plans (waiting on approval and paid-plan activation).
 

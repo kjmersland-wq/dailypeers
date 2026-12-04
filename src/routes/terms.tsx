@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/dailypeers/legal";
 import { pageMeta, plans, annualPrice, trialDays } from "@/lib/dailypeers";
+import { operatorLine } from "@/lib/operator";
 export const Route = createFileRoute("/terms")({
   head: () => pageMeta("Terms of Service", "DailyPeers digital-tool terms, free early access, local data storage and planned subscription, renewal and refund terms."),
   component: Page,
@@ -9,7 +10,7 @@ function Page() {
   return (
     <LegalPage eyebrow="The fine print, made clear" title="Terms of Service" description="Terms for the digital tools available today and the paid plans proposed for the future.">
       <h2>1. Operator and current availability</h2>
-      <p>DailyPeers is operated by Kjell Mersland, Gabin, Poland. The daily planner, journal, routines, activity library and local backup tools are working and free during early access. You may also create an account and contact support. No paid subscription, trial, peer matching or phone connection is activated through the site today.</p>
+      <p>DailyPeers is operated by {operatorLine}. The daily planner, journal, routines, activity library and local backup tools are working and free during early access. You may also create an account and contact support. No paid subscription, trial, peer matching or phone connection is activated through the site today.</p>
       <p>Personal entries in the daily tools are stored in your browser on your device, not in your account. Export a backup to keep a separate copy. Clearing browser data may delete entries. The separate family dashboard still contains clearly marked examples; it does not send invitations, place calls or book events.</p>
       <h2>2. The digital product and its limits</h2>
       <p>DailyPeers is a digital everyday companion for older adults: personal planning, journaling, activity inspiration and routines. Planned Plus tools include family sharing, multi-device sync and shared planning. These Plus features are not yet available.</p>

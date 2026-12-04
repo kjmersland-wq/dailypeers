@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Site, Intro } from "@/components/dailypeers/site";
 import { ContactForm } from "@/components/dailypeers/legal";
 import { pageMeta } from "@/lib/dailypeers";
+import { operator } from "@/lib/operator";
 export const Route = createFileRoute("/contact")({
   head: () => pageMeta("Contact us", "Questions about DailyPeers? Send us a message and we’ll reply personally."),
   component: Page,
@@ -16,7 +17,7 @@ function Page() {
             Customer support:{" "}
             <a href="mailto:support@dailypeers.com">support@dailypeers.com</a>.
           </p>
-          <p className="mb-8 text-muted-foreground">Please use the form below to reach Kjell Mersland, the DailyPeers operator in Gabin, Poland. This is currently our reliable support channel. We reply to the email address you provide. Never include passwords or payment-card details.</p>
+          <p className="mb-8 text-muted-foreground">Please use the form below to reach {operator.name}, the DailyPeers operator at {operator.streetAddress}, {operator.postalCode}, {operator.town}, {operator.country}. This is currently our reliable support channel. We reply to the email address you provide. Never include passwords or payment-card details.</p>
           <ContactForm />
         </div>
       </section>

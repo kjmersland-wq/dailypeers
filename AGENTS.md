@@ -40,3 +40,4 @@ use the editor.
 - Contact form inserts into public.contact_submissions from the browser via an anon insert-only RLS policy (no read access); validation is zod client-side plus table CHECK constraints.
 - Legal pages (privacy, terms, refund, legal, contact) share LegalPage in src/components/dailypeers/legal.tsx and name Polar (Polar Software, Inc.) as merchant of record; required for payment-provider approval.
 - Payments: Polar (polar.sh) Checkout Links as Merchant of Record; URLs come from VITE_POLAR_CHECKOUT_<PLAN>_<PERIOD>[_USD] and VITE_POLAR_CUSTOMER_PORTAL_URL via src/lib/polar.ts, so the owner can paste links without code changes. No webhook yet, so the dashboard does not show live subscription status.
+- App emails use the server-only managed send helper and React Email registry; keep /lovable/* self-authenticating and bypass app guards, with no email queues or email database tables, because delivery and suppression are managed by Lovable.

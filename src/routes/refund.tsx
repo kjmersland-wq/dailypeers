@@ -26,7 +26,7 @@ function Page() {
       <h2>How to cancel</h2>
       <p>
         You can cancel your subscription at any time: sign in, open your dashboard and choose
-        “Manage subscription”. You can also cancel through the link in your Creem receipt email, or
+        “Manage subscription” to open Polar’s customer portal. You can also cancel through the link in your Polar receipt email, or
         simply ask us through the <Link to="/contact">contact form</Link> or by email at{" "}
         <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a>. Cancellation stops the next
         renewal, and you keep access until the end of the current paid period.
@@ -41,9 +41,9 @@ function Page() {
       <p>
         Email us at <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a> or use the{" "}
         <Link to="/contact">contact form</Link>, with the email address you subscribed with. Payments
-        are handled by Creem (Armitage Labs OÜ), our Merchant of Record, so approved refunds are
-        issued by Creem to your original payment method, usually within 5–10 business days. You can
-        also contact Creem directly through your receipt email.
+        are handled by Polar (Polar Software, Inc.), our Merchant of Record, so approved refunds are
+        issued by Polar to your original payment method, usually within 5–10 business days. You can
+        also contact Polar directly through your receipt email.
       </p>
       <h2>Questions?</h2>
       <p>Write to us any time. We read every message and reply personally.</p>

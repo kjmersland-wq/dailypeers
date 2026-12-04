@@ -36,8 +36,7 @@ use the editor.
 - Keep public content in individual TanStack routes and share the DailyPeers shell and content blocks through src/components/dailypeers; this gives each page independent metadata and a consistent accessible experience.
 - Keep subscription rules in src/lib/dailypeers.ts with concrete tests; this prevents pricing drift across previews and pricing pages.
 - Accounts are real (email + Google via Cloud auth); /dashboard and /checkout live under src/routes/_authenticated (client-side gate redirecting to /login?redirect=). Peers, call times and activities on the dashboard are still samples; only the subscription panel is real.
-- Payments use Lovable built-in Stripe (seamless) with automatic_tax, not managed payments, because a human-delivered phone service may not qualify; webhook at src/routes/api/public/payments/webhook.ts writes public.subscriptions (service role only).
 - Price IDs are `<plan>_<monthly|yearly>_<eur|usd>` built by priceIdFor in src/lib/dailypeers.ts; first-time subscribers get the trialDays free trial; one active subscription per account.
-- Cancel and plan changes go through the Stripe customer portal configured in payments.functions.ts: cancel at period end, plan switch immediate with proration.
 - Contact form inserts into public.contact_submissions from the browser via an anon insert-only RLS policy (no read access); validation is zod client-side plus table CHECK constraints.
-- Legal pages (privacy, terms, refund, legal, contact) share LegalPage in src/components/dailypeers/legal.tsx and name Creem (Armitage Labs OÜ) as merchant of record; required for Creem approval.
+- Legal pages (privacy, terms, refund, legal, contact) share LegalPage in src/components/dailypeers/legal.tsx and name Polar (Polar Software, Inc.) as merchant of record; required for payment-provider approval.
+- Payments: Polar (polar.sh) Checkout Links as Merchant of Record; URLs come from VITE_POLAR_CHECKOUT_<PLAN>_<PERIOD>[_USD] and VITE_POLAR_CUSTOMER_PORTAL_URL via src/lib/polar.ts, so the owner can paste links without code changes. No webhook yet, so the dashboard does not show live subscription status.

@@ -5,19 +5,8 @@
 - [x] Build clearly labeled login/signup and family dashboard previews.
 - [x] Verify navigation, pricing rules and mobile layouts.
 
-## Payments (switching to Stripe)
-- [x] User disconnects Paddle in the Payments dashboard (waiting on user)
-- [x] Enable built-in Stripe, recreate Basis/Plus monthly+yearly in EUR/USD with 14-day trial
-- [x] Real accounts (sign-in) + checkout from Pricing + subscription shown in dashboard
-- [ ] Update Terms/Privacy/Refund pages that name Paddle (waiting on user go-ahead: legal wording)
-
-## Replacement payment provider
-- [x] Mollie connection not completed; user reports it requires a business account.
-- [x] Check Creem eligibility: individuals supported; services require strict due diligence under current account-review rules.
-- [ ] Connect Creem and replace checkout only after user confirms provider approval for DailyPeers (waiting on user/provider).
-
-## Creem checkout
-- [x] Legal pages + contact name Creem as merchant of record; support email shown
-- [ ] Creem secrets CREEM_API_KEY / CREEM_WEBHOOK_SECRET (waiting on user)
-- [ ] Product IDs: basis_monthly = prod_20d3PU38cXVlh7Hysfehjg; basis yearly, plus monthly/yearly, USD variants (waiting on user)
-- [ ] Checkout, webhook and manage-subscription button via Creem
+## Payments: Polar
+- [x] Remove Stripe/Paddle/Creem code and mentions; legal pages name Polar as merchant of record
+- [x] Pricing buttons use Polar Checkout Link env vars; dashboard links to Polar customer portal
+- [ ] User pastes Polar Checkout Link URLs + portal URL (waiting on user)
+- [ ] Polar approval for a human-delivered service (waiting on Polar)

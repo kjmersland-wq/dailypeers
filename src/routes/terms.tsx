@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { LegalPage } from "@/components/dailypeers/legal";
 import { pageMeta } from "@/lib/dailypeers";
 export const Route = createFileRoute("/terms")({
-  head: () => pageMeta("Terms of Service", "The terms for using DailyPeers, including subscriptions, billing via Creem and cancellation."),
+  head: () => pageMeta("Terms of Service", "The terms for using DailyPeers, including subscriptions, billing via Polar and cancellation."),
   component: Page,
 });
 function Page() {
@@ -17,8 +17,8 @@ function Page() {
         <li><strong>Plus:</strong> €29 / $29 per month, or €290 / $290 per year.</li>
       </ul>
       <p>New subscriptions include a 14-day free trial. Applicable taxes may be added at checkout depending on your location.</p>
-      <h2>3. Payments via Creem (Merchant of Record)</h2>
-      <p>All payments, subscriptions, invoicing and VAT/sales tax for DailyPeers are handled by Creem (Armitage Labs OÜ), our authorised Merchant of Record. When you subscribe, you buy from Creem, which processes your payment, issues your invoices and collects and pays the applicable taxes. Creem’s own terms also apply to your purchase.</p>
+      <h2>3. Payments via Polar (Merchant of Record)</h2>
+      <p>All payments, subscriptions, invoicing and international sales tax/VAT for DailyPeers are handled by Polar (Polar Software, Inc.), our Merchant of Record. When you subscribe, you buy from Polar, which processes your payment, issues your invoices and collects and pays the applicable taxes. Polar’s own terms also apply to your purchase.</p>
       <p>Subscriptions renew automatically at the end of each monthly or yearly period until cancelled. A family member may purchase and manage a subscription on behalf of the person using the service, with that person’s agreement.</p>
       <h2>4. Cancellation</h2>
       <p>You can cancel at any time. Cancellation stops the next renewal; the service continues until the end of the period you have paid for. If you cancel during the free trial, you will not be charged. Refunds are described in our <Link to="/refund">Refund Policy</Link>.</p>

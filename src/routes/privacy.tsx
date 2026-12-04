@@ -17,7 +17,7 @@ function Page() {
         <li><strong>Family accounts:</strong> names and contact details of family members who are added to an account, and who pays for the subscription.</li>
         <li><strong>Call information:</strong> when calls are scheduled, connected and how long they last. We do not record the content of conversations.</li>
         <li><strong>Optional wellbeing check-ins (Plus):</strong> simple answers about sleep, mood and activity, if you choose to give them.</li>
-        <li><strong>Payment information:</strong> handled by Creem (Armitage Labs OÜ), our merchant of record. We receive confirmation of your subscription and billing status, but never your full card details.</li>
+        <li><strong>Payment information:</strong> handled by Polar (Polar Software, Inc.), our merchant of record. We receive confirmation of your subscription and billing status, but never your full card details.</li>
         <li><strong>Messages:</strong> what you send us through the contact form.</li>
       </ul>
       <h2>3. How we use your data</h2>
@@ -30,7 +30,7 @@ function Page() {
       <p>We never sell your data, and we do not use it for advertising.</p>
       <h2>4. Who we share data with</h2>
       <ul>
-        <li><strong>Creem (Armitage Labs OÜ)</strong> — payments, subscriptions, invoicing and VAT as merchant of record.</li>
+        <li><strong>Polar (Polar Software, Inc.)</strong> — payments, subscriptions, invoicing and VAT as merchant of record.</li>
         <li><strong>Telephony and hosting providers</strong> — to place calls and run the website, under data processing agreements.</li>
         <li><strong>Your peers</strong> — only your first name, profile picture and shared interests, never your phone number.</li>
       </ul>

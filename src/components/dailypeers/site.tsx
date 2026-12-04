@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { polarCheckoutUrl } from "@/lib/polar";
 import {
   ArrowRight,
   Heart,
@@ -135,6 +136,9 @@ function Footer({ contrast, onContrast }: { contrast: boolean; onContrast: () =>
         </nav>
         <div className="footer-bottom">
           <span>© 2026 DailyPeers. A little connection, every day.</span>
+          <span className="flex items-center gap-2">
+            <ShieldCheck size={13} /> Payments securely processed by Polar.sh (Merchant of Record)
+          </span>
           <Button variant="ghost" size="sm" aria-pressed={contrast} onClick={onContrast}>
             <Contrast />
             {contrast ? "Standard contrast" : "Increase contrast"}
@@ -197,7 +201,7 @@ export function CTA() {
         </Link>
       </Button>
       <div className="trial-note">
-        <ShieldCheck /> Simple subscriptions. Cancel anytime.
+        <ShieldCheck /> Simple subscriptions via Polar.sh. Cancel anytime.
       </div>
     </section>
   );
@@ -384,15 +388,27 @@ export function Pricing({ preview = false }: { preview?: boolean }) {
             </p>
             <Checks items={plan.features} />
             <Button variant={i === 1 ? "default" : "outline"} className="w-full" asChild>
-              <Link to="/checkout" search={{ price: priceIdFor(plan.name, annual, currency as Currency) }}>
-                Start your free trial <ArrowRight />
-              </Link>
+              {(() => {
+                const url = polarCheckoutUrl(plan.name, annual, currency as Currency);
+                return url ? (
+                  <a href={url}>
+                    Start your free trial <ArrowRight />
+                  </a>
+                ) : (
+                  <Link to="/contact">
+                    Start your free trial <ArrowRight />
+                  </Link>
+                );
+              })()}
             </Button>
           </article>
         ))}
       </div>
       <p className="pricing-fineprint">
         14 days to try it. No pressure. A family member can pay for you.
+        <br />
+        Your free trial and subscription billing are handled securely by Polar.sh (Merchant of
+        Record). Cancel anytime.
       </p>
       {preview && (
         <div className="section-link">

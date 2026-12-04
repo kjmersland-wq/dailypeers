@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable";
-import { getStripeEnvironment } from "@/lib/stripe";
-import { describePriceId, subscriptionIsActive } from "@/lib/dailypeers";
-import { createPortalSession } from "@/lib/payments.functions";
-import { useServerFn } from "@tanstack/react-start";
+import { polarPortalUrl } from "@/lib/polar";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -351,63 +348,30 @@ function SignOutButton() {
   );
 }
 function SubscriptionPanel() {
-  const env = getStripeEnvironment();
-  const portal = useServerFn(createPortalSession);
-  const [error, setError] = useState("");
-  const { data: sub, isLoading } = useQuery({
-    queryKey: ["subscription", env],
-    queryFn: async () => {
-      const { data: u } = await supabase.auth.getUser();
-      if (!u.user) return null;
-      const { data } = await supabase
-        .from("subscriptions")
-        .select("*")
-        .eq("user_id", u.user.id)
-        .eq("environment", env)
-        .order("created_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      return data;
-    },
-    refetchInterval: (q) => (q.state.data ? false : 4000),
-  });
-  const active = subscriptionIsActive(sub);
-  const end = sub?.current_period_end ? new Date(sub.current_period_end).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
-  const manage = async () => {
-    setError("");
-    const r = await portal({ data: { returnUrl: window.location.href, environment: env } });
-    if ("error" in r) return setError(r.error);
-    window.open(r.url, "_blank");
-  };
   return (
     <section className="dashboard-panel">
       <h2>Your subscription</h2>
-      {isLoading ? (
-        <p className="text-muted-foreground text-sm">Loading…</p>
-      ) : active && sub ? (
-        <>
-          <p>{describePriceId(sub.price_id)?.label ?? sub.price_id}</p>
-          <p className="text-muted-foreground text-sm mt-2">
-            {sub.status === "trialing" && `Free trial until ${end}.`}
-            {sub.status === "active" && !sub.cancel_at_period_end && `Renews on ${end}.`}
-            {(sub.cancel_at_period_end || sub.status === "canceled") && `Cancelled — your calls continue until ${end}.`}
-            {sub.status === "past_due" && "We couldn't take the latest payment. Please update your card."}
-          </p>
-          <Button variant="outline" className="mt-4" onClick={manage}>
-            Change plan, card or cancel <ArrowRight />
-          </Button>
-        </>
+      <p className="text-muted-foreground text-sm">
+        Your subscription, 14-day free trial and billing are handled securely by Polar.sh, our
+        Merchant of Record. Change plan, update your card or cancel anytime in Polar’s customer portal.
+      </p>
+      {polarPortalUrl ? (
+        <Button variant="outline" className="mt-4" asChild>
+          <a href={polarPortalUrl} target="_blank" rel="noreferrer">
+            Manage subscription <ArrowRight />
+          </a>
+        </Button>
       ) : (
-        <>
-          <p className="text-muted-foreground text-sm">You don’t have a plan yet. Try either one free for 14 days.</p>
-          <Button variant="link" asChild>
-            <Link to="/pricing">
-              Choose a plan <ArrowRight />
-            </Link>
-          </Button>
-        </>
+        <p className="text-muted-foreground text-sm mt-3">
+          Need help with your subscription? Email{" "}
+          <a href="mailto:kjmersland@gmail.com">kjmersland@gmail.com</a>.
+        </p>
       )}
-      {error && <p className="field-error" role="alert">{error}</p>}
+      <Button variant="link" asChild>
+        <Link to="/pricing">
+          See the plans <ArrowRight />
+        </Link>
+      </Button>
     </section>
   );
 }
